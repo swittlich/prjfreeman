@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: ISC
+# Copyright (C) 2026 Sebastian Wittlich
+# Pin assignment for button_counter.v on the Mega shield: set_io <port> <PLCC68 pin>
+# P9 (GCLK) gets the clock from Mega D12, P8 the button from Mega D11.
+# The LEDs D1..D8 show P51, P53..P59 through the 74HCT541 (U4).
+set_io clk     P9
+set_io btn     P8
+set_io leds[0] P51
+set_io leds[1] P53
+set_io leds[2] P54
+set_io leds[3] P55
+set_io leds[4] P56
+set_io leds[5] P57
+set_io leds[6] P58
+set_io leds[7] P59

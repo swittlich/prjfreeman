@@ -7,11 +7,13 @@ This repo models it as a nextpnr Himbächel uarch with a yosys plugin, so that V
 synthesized, placed and routed for the original chip and turned into a bitstream in the format of Xilinx's
 XACT, all with an open-source flow.
 
-> [!WARNING]
-> **Not tested on real hardware.** None of the generated bitstreams has been loaded onto a real XC2064 yet.
-> For 44 test runs, MAKEBITS from Xilinx's XACT produces bit-identical bitstreams from the same placement and
-> routing, but the clock buffer codes come from XACT's model, and the edge of the IOB flip-flop and Shirriff's
-> K mux codes have not been checked on a chip. See [Open items](docs/development-stages.md#open-items).
+> [!NOTE]
+> **Tested and verified on real hardware.** Bitstreams from this flow run on a real XC2064-70 (PC68) on the
+> [Arduino Mega shield](#real-hardware). The Mega loads them in slave serial mode, clocks the chip and reads its
+> pins: `blinky` and the shield's `button_counter` show exactly the values expected after each number of
+> clocks. In addition, for 44 test runs MAKEBITS from Xilinx's XACT produces bit-identical bitstreams from the
+> same placement and routing. What the chip has not been tested on yet is listed under
+> [Open items](docs/development-stages.md#open-items).
 
 ## What it can do
 
@@ -57,11 +59,23 @@ arch/xc2064/test/run.sh            # regression test over all examples
 | [Data sources](docs/data-sources.md) | References, submodules, the `xc2064db` package, what the data tell us about the original |
 | [Cross-checks with XACT](docs/xact.md) | Clock buffer codes from MAKEBITS, XNF netlists for XNFMAP |
 | [Development stages](docs/development-stages.md) | Open items and how the model was built |
+| [Mega shield](hardware/mega-shield/pcb/Readme.md) | KiCad 10 project (schematic, 4-layer board) of an Arduino Mega shield for a real XC2064 (PC68) |
+
+## Real hardware
+
+![An XC2064-70 in PC68 in the socket of the Mega shield, stacked on an Arduino Mega; the LEDs D1 to D8 show the counter](hardware/mega-shield/docs/images/xc2064-mega-shield-rev01-dirty.jpg)
+
+*An XC2064-70 from 1994 on the [Mega shield](hardware/mega-shield/mega-shield.md) (rev 0.1), configured
+with a bitstream from this flow. The LEDs D1 to D8 show the counter of `button_counter`.*
+
+The shield connects all I/O and configuration pins of the XC2064 to an Arduino Mega, which loads the
+bitstream, generates the clock and measures the supply current. The loader and the automatic tests are in
+[hardware/mega-shield/firmware](hardware/mega-shield/firmware).
 
 ## Contributing
 
 Contributions are welcome: bug reports, questions, improvements to the model, the tools or the documentation,
-and above all anyone who can try a bitstream on a real XC2064. Please open an issue or a pull request on
+and above all anyone who can try bitstreams on their own XC2064. Please open an issue or a pull request on
 [GitHub](https://github.com/swittlich/prjfreeman). Before submitting changes to the model or the tools, run
 `arch/xc2064/test/run.sh` (every run must pass) and, for the bitstream tools, `arch/xc2064/test/bitstreams.sh`.
 Contributions are accepted under the same license as the project (ISC, see [License](#license)).
@@ -84,3 +98,4 @@ source, as long as the copyright notice and the permission notice are kept. It c
 
 The submodules in `external/` keep their own licenses. Your own designs and the netlists and bitstreams the
 tools generate from them are not affected by the license of this project.
+
