@@ -2,8 +2,9 @@
 
 From a routed design, nextpnr writes the configuration as text (`--vopt out=`), and `tools/xc2064pack`
 turns it into a bitstream in XACT's RBT or BIT format. The reverse direction, `tools/xc2064unpack`, turns
-real bitstreams back into text. None of the generated bitstreams has been loaded onto a real chip yet
-(see [Development stages](development-stages.md#open-items)).
+real bitstreams back into text. The generated bitstreams run on a real XC2064-70 (PC68) on the
+[Mega shield](../hardware/mega-shield/mega-shield.md); what that confirms and what is still open is in
+[Development stages](development-stages.md) (stage 14 and open items).
 
 ## Generating a bitstream
 
@@ -17,7 +18,8 @@ python3 arch/xc2064/tools/xc2064netlist build/flows/xc2064/blinky.rbt --meta bui
 `xc2064pack` carries the package from the text file into the RBT header (`2064PD48`, `2064PC44`, …). The RBT
 file has exactly XACT's layout (7 text lines, header, 160 frames, `11111111`, CRLF), for the STM32 loader from
 [dhr0000001/XC2064-in-2026](https://github.com/dhr0000001/XC2064-in-2026); `-o file.bit` writes the binary
-form instead.
+form instead. The loader of the Mega shield,
+[`load_bitstream.py`](../hardware/mega-shield/firmware/load_bitstream.py), reads both.
 
 ## Bitstream format
 

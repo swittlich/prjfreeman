@@ -8,9 +8,11 @@ The model was built in stages; the other documents refer to them as "stage N".
   model only moves pure inputs into the IOB.
 - **Search deeper for FGM**: so far `xc2064_fgm` only merges the D LUT with LUTs directly in front of it.
   Cuts across several levels (or FGM already before `abc`) would find more cases.
-- **Real hardware** (all of it needs a real XC2064): the first attempt with the STM32 loader (D/P pin), and the
-  edge of the IOB FF (rising according to the Data Book) as well as Shirriff's K mux codes. The clock buffer
-  codes come from XACT's model, not from the chip.
+- **Real hardware**, what the tests on the Mega shield (stage 14) do not cover yet: the edge of the IOB FF
+  (rising according to the Data Book; the tests change the input only between clocks, so every edge gives
+  the same result), Shirriff's codes of the other K muxes and of their other sources, and the clock buffer
+  codes for ACLK and for the other inputs of GCLK, which still come from XACT's model only. The STM32
+  loader with a PD48 has not been tried.
 
 ## Towards a real bitstream
 
@@ -100,6 +102,16 @@ XC2064-PD48 (success: D/P pin high); that is why the PD48 package exists alongsi
     second driver). The XACT bitstreams confirm this on 30 buffers, and 44 runs are bit-identical with
     MAKEBITS (see [Clock buffer inputs](xact.md#clock-buffer-inputs-makebits)); `xc2064pack --compare` compares
     bit-exactly for this purpose
+14. done: first bitstreams on a real XC2064-70 (PC68) on the
+    [Mega shield](../hardware/mega-shield/mega-shield.md). The Mega loads them in slave serial mode
+    ([`load_bitstream.py`](../hardware/mega-shield/firmware/load_bitstream.py)); DONE goes high after exactly
+    12048 clocks (length count 12045 + 3). [`test_examples.py`](../hardware/mega-shield/firmware/test_examples.py)
+    then clocks the chip from the Mega and reads its pins: `examples/blinky.v` (16-bit counter) and
+    `hardware/mega-shield/examples/button_counter.v` (counter on the LEDs, button on P8 as a latched input)
+    show the expected value after every checked number of clocks, `button_counter` against a clock-by-clock
+    model. Besides LUTs, CLB flip-flops and routing, this confirms on the chip the clock buffer input
+    `mux CLK.AA.I P9` (GCLK from the pad), the K mux code `mux P9.K GCLK` and the latched IOB input
+    (`iob P8 I:Q`)
 
 After every stage, `test/run.sh` must pass for all examples (Net, Pips and, since stage 5, Bitstream). The
 GUI keeps CLB and IOBs in datasheet style; only the channels follow the line layout from Shirriff.
