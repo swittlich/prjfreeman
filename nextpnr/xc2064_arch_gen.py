@@ -2,11 +2,10 @@
 # Copyright (C) 2026 Sebastian Wittlich
 # Chip database for a model of the Xilinx XC2064 (1985, the first FPGA) as a Himbächel uarch.
 #
-# References: XC2000 datasheet; Ken Shirriff's reverse engineering (github.com/shirriff/xc2064, as the
-# submodule external/shirriff-xc2064) with the bit map XC2064-def.txt, the line names (draw.js), the
-# CLB input muxes (clb.js) and the IOB muxes (iob.js). The package xc2064db (arch/xc2064/xc2064db) reads
-# this data; the routing graph is built from xc2064db.graph, each pip there corresponds to one bit or
-# one mux code of the original.
+# References: XC2000 datasheet; Ken Shirriff's reverse engineering (github.com/shirriff/xc2064) with the bit
+# map, the line names, the CLB input muxes (clb.js) and the IOB muxes (iob.js). The package xc2064db holds
+# this data (die.py: bits, lines, pads; clbmux.py/iobmux.py: the muxes); the routing graph is built from
+# xc2064db.graph, each pip there corresponds to one bit or one mux code of the original.
 #
 # Grid (x, y; y downwards): 8x8 CLBs at x, y = 1..8 and an IO ring at 0 and 9. Shirriff's 9x9
 # tiles AA..II (row, column) correspond to x = column, y = row = 1..9: each contains the channels

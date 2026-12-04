@@ -1,18 +1,18 @@
 # SPDX-License-Identifier: ISC
 # Copyright (C) 2026 Sebastian Wittlich
-"""XC2064 data from the submodules in external/, as the common basis for the chipdb generator
-(names and connections) and the bitstream tools xc2064unpack/xc2064pack (bit map).
+"""XC2064 data as the common basis for the chipdb generator (names and connections) and the bitstream tools
+xc2064unpack/xc2064pack (bit map).
 
-Sources (see docs/data-sources.md):
-  shirriff-xc2064  Ken Shirriff's reverse engineering: XC2064-def.txt (all 11,360 bits), line names
-                   (html/draw.js), CLB input muxes (html/clb.js), IOBs (html/iob.js)
-  openxc2064       cross-check: switch matrix pattern, bitstreams generated with XACT
+The data come from Ken Shirriff's reverse engineering (see docs/data-sources.md) and are kept here as Python
+(die.py, clbmux.py, iobmux.py). Checks: python3 -m xc2064db, and the MAKEBITS references in test/reference.
 
 Modules:
-  sources    paths and files of the submodules (CRLF-safe)
-  bitmap     XC2064-def.txt: kind and name of every bit
-  lines      line names and their G coordinates (draw.js), pips as the crossing of two lines
+  die        the die as data: what every bit does and where it lies (layouts per tile), lines, pads
+  bitmap     kind and name of every bit (from die.py)
+  lines      line names and their G coordinates, pips as the crossing of two lines
   switches   switch matrices: position, pins, connections (Magic bits)
-  clbmux     CLB inputs A-D, K: sources and mux codes (clb.js)
+  clbmux     CLB inputs A-D, K: sources and mux codes (as in clb.js)
+  iobmux     IOBs, K muxes and clock buffer inputs: sources and mux codes (as in iob.js)
   bitstream  reading .BIT and .RBT (frame <-> bit number)
+  lca        reading and writing XACT's LCA files
 """

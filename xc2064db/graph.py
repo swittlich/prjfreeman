@@ -221,7 +221,7 @@ class Graph:
             return "col.%s.local.5@A" % c
         if r == "I":
             return "col.%s.local.5@H" % c
-        jog = self.lines.row_info["row.%s.long.1" % r][0]
+        jog = self.lines.row_info["row.%s.long.1" % r]
         return "col.%s.local.5@%s" % (c, _prev(r) if y > jog else r)
 
     # --- Connections ---------------------------------------------------------------------------

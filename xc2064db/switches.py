@@ -32,8 +32,8 @@ def positions(lines):
     """Name 'AB.8.1' -> G coordinate '172G32' as in the Magic entries"""
     pos = {}
     for t in tiles():
-        row = lines.row_info["row.%s.local.1" % t[0]][0]
-        col = lines.col_info["col.%s.local.1" % t[1]][0]
+        row = lines.row_info["row.%s.local.1" % t[0]]
+        col = lines.col_info["col.%s.local.1" % t[1]]
         for num in (1, 2):
             if t[0] == "I":
                 x, y = (col, row - 2) if num == 1 else (col + 3, row + 1)

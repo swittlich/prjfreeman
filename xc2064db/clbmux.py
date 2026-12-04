@@ -134,7 +134,7 @@ def muxes(lines, entries):
                 for i, spec in enumerate(specs):
                     col, row, name = _expand(spec, tile)
                     col_c, row_c = lines.canonical_col(col), lines.canonical_row(row)
-                    g = "%dG%d" % (lines.col_info[col][0], lines.row_info[row][0])
+                    g = "%dG%d" % (lines.col_info[col], lines.row_info[row])
                     line = row_c if pin in "AD" else col_c
                     sources.append(Source(i, line, col_c, row_c, g, name))
                 result["%s.%s" % (tile, pin)] = Mux(tile, pin, sources, codes)

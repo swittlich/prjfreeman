@@ -25,11 +25,10 @@ this pip (Program {xGy}), and from it the bitstream. Bit 5 switches in one of fi
 driven by the crystal oscillator at P43/P46 (XACT OSC.II.O, bits 6 and 7).
 """
 import collections
-import re
 
-from . import sources
+from . import die
 
-Entry = collections.namedtuple("Entry", "index spec kind line col row g special")
+Entry =collections.namedtuple("Entry", "index spec kind line col row g special")
 # kind: route (routing line in line), x/y (X or Y of the CLB in special), gclk, aclk_in (P43 -> ACLK buffer),
 #       clb (pad -> CLB pin in special), stub (IOB stub in special, signal unknown),
 #       pad (input of the pad in special into a clock buffer), osc (crystal oscillator)
@@ -75,9 +74,8 @@ class Iob:
 
 
 def pads():
-    """Pad table from iob.js: [(pin, tile, style, PADn)]"""
-    js = sources.read_text(sources.IOB_JS)
-    return re.findall(r'\["(P\d+)",\s*"([A-I][A-I])",\s*"(\w+)",\s*"(PAD\d+)"\]', js)
+    """Pad table (die.PADS, order as in iob.js): [(pin, tile, style, PADn)]"""
+    return [p[:4] for p in die.PADS]
 
 
 def _lists(pin, tile, d):
@@ -215,12 +213,12 @@ def _entry(idx, spec, tile, lines):
         g = None
         if cross:
             a, b = cross.split(":")
-            g = "%dG%d" % (lines.col_info[a.replace("?", tile[1], 1)][0], lines.row_info[b.replace("?", tile[0], 1)][0])
+            g = "%dG%d" % (lines.col_info[a.replace("?", tile[1], 1)], lines.row_info[b.replace("?", tile[0], 1)])
         return Entry(idx, spec, kind, None, None, None, g, arg or None)
     d, a, b = spec[0], *spec[1:].split(":")
     col = a.replace("?", tile[1], 1)
     row = b.replace("?", tile[0], 1)
-    g = "%dG%d" % (lines.col_info[col][0], lines.row_info[row][0])
+    g = "%dG%d" % (lines.col_info[col], lines.row_info[row])
     col, row = lines.canonical_col(col), lines.canonical_row(row)
     line = row if d == "|" else col
     return Entry(idx, spec, "route", line, col, row, g, None)
@@ -269,11 +267,11 @@ def kmuxes(lines, entries):
                 g = None
                 if kind == "gclk":  # crossing of the stub with CLK.AA.O (top) or col.A.clk (left)
                     col, row = (stub, "CLK.AA.O") if stub.startswith("col.") else ("col.A.clk", stub)
-                    g = "%dG%d" % (lines.col_info[col][0], lines.row_info[row][0])
+                    g = "%dG%d" % (lines.col_info[col], lines.row_info[row])
                 sources.append(Entry(k, spec, kind, None, None, None, g, arg or None))
                 continue
             col, row = (stub, spec) if stub.startswith("col.") else (spec, stub)
-            g = "%dG%d" % (lines.col_info[col][0], lines.row_info[row][0])
+            g = "%dG%d" % (lines.col_info[col], lines.row_info[row])
             col, row = lines.canonical_col(col), lines.canonical_row(row)
             sources.append(Entry(k, spec, "route", row if stub.startswith("col.") else col, col, row, g, None))
         if sorted(bits[pin]) != [0, 1, 2, 3] or any(c >= 16 for c in codes):

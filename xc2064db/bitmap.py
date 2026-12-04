@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: ISC
 # Copyright (C) 2026 Sebastian Wittlich
-"""XC2064-def.txt: kind and fields of each of the 11,360 configuration bits.
+"""Bit map: kind and fields of each of the 11,360 configuration bits, from their names in die.py.
 
 Bit i lies in frame i // 71 at position i % 71, that is line i // 71 of the RBT file (parse.js). As in
 Shirriff's decoder (parse.js, clb.js, iob.js), a bit is programmed when it is 0. The encoded
@@ -9,10 +9,9 @@ multiplexers (CLB inputs, IOB, clock buffers), on the other hand, read the raw v
 import collections
 import re
 
-from . import sources
-
-FRAMES, FRAME_BITS = 160, 71
-NBITS = FRAMES * FRAME_BITS
+from . import die
+from .die import FRAME_BITS, FRAMES, NBITS  # noqa: F401 (also imported from here)
+from .lines import Lines
 
 # kind and key per kind:
 #   unused  ()
@@ -47,25 +46,16 @@ def _classify(text):
         m = re.fullmatch(pattern, text)
         if m:
             return kind, key(m)
-    raise ValueError("unknown entry in XC2064-def.txt: %r" % text)
+    raise ValueError("unknown bit name: %r" % text)
 
 
-def load(path=sources.DEF_TXT):
-    """List of the 11,360 entries, index = bit number. The file ends with bit 11,357; as in parse.js, missing
-    bits are treated as unused (text "(missing)", see missing())."""
-    entries = [None] * NBITS
-    for line in sources.read_text(path).splitlines():
-        m = re.match(r"Bit:\s+([0-9A-F]+)\s+(.*)", line)
-        if not m:
-            continue
-        i, text = int(m[1], 16), m[2].strip()
+def load(lines=None):
+    """List of the 11,360 entries, index = bit number (die.bit_names)"""
+    entries = []
+    for i, text in enumerate(die.bit_names(lines or Lines())):
         kind, key = _classify(text)
-        entries[i] = Entry(i, text, kind, key)
-    return [e or Entry(i, "(missing)", "unused", ()) for i, e in enumerate(entries)]
-
-
-def missing(entries):
-    return [e.index for e in entries if e.text == "(missing)"]
+        entries.append(Entry(i, text, kind, key))
+    return entries
 
 
 def duplicates(entries):
