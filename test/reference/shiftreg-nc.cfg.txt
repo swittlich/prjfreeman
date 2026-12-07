@@ -1,0 +1,230 @@
+# XC2064-Konfiguration aus nextpnr-himbaechel (arch/xc2064, Format: xc2064db/config.py)
+device XC2064
+package PC68
+bidi auto
+port P9 clk input
+iob P9 I:PAD
+mux P9.T off
+port P8 load input
+iob P8 I:PAD
+mux P8.T off
+port P7 en input
+iob P7 I:PAD
+mux P7.T off
+port P6 sin input
+iob P6 I:PAD
+mux P6.T off
+port P5 din[0] input
+iob P5 I:PAD
+mux P5.T off
+port P4 din[1] input
+iob P4 I:PAD
+mux P4.T off
+port P3 din[2] input
+iob P3 I:PAD
+mux P3.T off
+port P2 din[3] input
+iob P2 I:PAD
+mux P2.T off
+port P68 din[4] input
+iob P68 I:PAD
+mux P68.T off
+port P67 din[5] input
+iob P67 I:PAD
+mux P67.T off
+port P66 din[6] input
+iob P66 I:PAD
+mux P66.T off
+port P65 din[7] input
+iob P65 I:PAD
+mux P65.T off
+port P59 q[0] output
+iob P59 I:PAD
+mux P59.T on
+port P58 q[1] output
+iob P58 I:PAD
+mux P58.T on
+port P57 q[2] output
+iob P57 I:PAD
+mux P57.T on
+port P56 q[3] output
+iob P56 I:PAD
+mux P56.T on
+port P55 q[4] output
+iob P55 I:PAD
+mux P55.T on
+port P54 q[5] output
+iob P54 I:PAD
+mux P54.T on
+port P53 q[6] output
+iob P53 I:PAD
+mux P53.T on
+port P51 q[7] output
+iob P51 I:PAD
+mux P51.T on
+clb CF BASE:FGM F:B:C:D G:A:C:Q LUTF:F0 LUTG:B8 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg CF r[2]
+clb CG BASE:FGM F:B:C:D G:A:C:Q LUTF:F0 LUTG:B8 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg CG r[3]
+clb CH BASE:FGM F:B:C:D G:A:C:Q LUTF:F0 LUTG:B8 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg CH r[4]
+clb DF BASE:FGM F:B:C:D G:A:C:Q LUTF:F0 LUTG:B8 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg DF r[1]
+clb DG BASE:FGM F:B:C:D G:A:C:Q LUTF:F0 LUTG:B8 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg DG r[7]
+clb DH BASE:FGM F:B:C:D G:A:C:Q LUTF:F0 LUTG:B8 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg DH r[5]
+clb EF BASE:FGM F:A:C:D G:A:C:Q LUTF:B8 LUTG:B8 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg EF r[0]
+clb EH BASE:FGM F:B:C:D G:A:C:Q LUTF:F0 LUTG:B8 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg EH r[6]
+mux CF.A row.C.local.4
+mux CF.B col.F.local.2
+mux CF.C col.F.local.3
+mux CF.D row.D.local.5
+mux CF.K col.F.long.2
+mux CG.A row.C.local.3
+mux CG.B col.G.local.5
+mux CG.C col.G.local.2
+mux CG.D row.D.local.4
+mux CG.K col.G.long.2
+mux CH.A row.C.local.4
+mux CH.B col.H.local.2
+mux CH.C col.H.local.1
+mux CH.D row.D.local.4
+mux CH.K col.H.long.2
+mux DF.A row.D.local.3
+mux DF.B col.F.local.2
+mux DF.C col.F.local.3
+mux DF.D row.E.local.4
+mux DF.K col.F.long.2
+mux DG.A row.D.long.1
+mux DG.B col.G.local.5
+mux DG.C col.G.local.2
+mux DG.D row.E.local.5
+mux DG.K col.G.long.2
+mux DH.A row.D.io4
+mux DH.B col.H.local.2
+mux DH.C col.H.local.1
+mux DH.D row.E.long.1
+mux DH.K col.H.long.2
+mux EF.A row.E.local.5
+mux EF.B col.F.local.3
+mux EF.C col.F.local.2
+mux EF.D row.F.local.5
+mux EF.K col.F.long.2
+mux EH.A row.E.io4
+mux EH.B col.H.local.1
+mux EH.C col.H.local.2
+mux EH.D row.F.local.3
+mux EH.K col.H.long.2
+mux P51.O row.F.local.4
+mux P53.O col.I.local.4
+mux P54.O DH.X
+mux P55.O CH.X
+mux P56.O col.I.local.3
+mux P57.O row.C.local.1
+mux P58.O row.B.local.5
+mux P59.O col.I.long.2
+pip col.A.x:row.A.long.3
+pip col.B.clbr2:row.A.long.2
+pip col.B.local.4:row.A.io4
+pip col.B.local.4:row.B.long.1
+pip col.B.long.1:row.A.local.5
+pip col.B.long.1:row.D.local.3
+pip col.C.long.2:row.A.io4
+pip col.C.long.2:row.E.local.4
+pip col.D.local.5:row.A.io4
+pip col.D.local.5:row.B.local.4
+pip col.D.long.1:row.A.local.5
+pip col.D.long.1:row.E.local.5
+pip col.E.clbl2:row.A.local.3
+pip col.E.local.3:row.A.local.5
+pip col.F.clbl2:row.A.local.1
+pip col.F.local.1:row.A.local.5
+pip col.F.local.1:row.E.long.1
+pip col.F.local.4:row.B.long.1
+pip col.F.local.5:row.D.local.4
+pip col.F.local.6:row.C.local.4
+pip col.F.long.1:row.A.long.2
+pip col.F.long.1:row.F.local.5
+pip col.F.long.2:row.A.long.3
+pip col.G.local.1:row.B.long.1
+pip col.G.local.1:row.C.y
+pip col.G.local.2:row.E.io6
+pip col.G.local.3:row.D.y
+pip col.G.local.5:row.D.local.3
+pip col.G.local.6:row.D.local.3
+pip col.G.long.1:row.A.local.5
+pip col.G.long.1:row.E.local.5
+pip col.G.long.2:row.A.long.3
+pip col.H.local.4:row.C.io6
+pip col.H.local.5:row.D.y
+pip col.H.local.5:row.E.local.0
+pip col.H.local.5:row.F.local.4
+pip col.H.long.1:row.A.local.2
+pip col.H.long.1:row.F.local.3
+pip col.H.long.2:row.A.long.3
+pip col.I.local.4:row.D.long.1
+pip col.I.local.4:row.E.b
+pip col.I.long.2:row.E.local.1
+switch AF.8.2 4-8
+switch AG.8.1 4-8
+switch AG.8.2 6-7
+switch AH.8.1 4-7
+switch BB.8.2 2-5
+switch BE.8.2 1-5
+switch BE.8.2 6-8
+switch BF.8.1 1-6
+switch BG.8.2 1-6
+switch BG.8.2 3-5
+switch BH.8.2 4-8
+switch CE.8.2 1-6
+switch CE.8.2 2-4
+switch CF.8.1 1-6
+switch CF.8.2 2-6
+switch CF.8.2 4-7
+switch CG.8.1 1-5
+switch CG.8.1 4-6
+switch CG.8.2 1-3
+switch CG.8.2 2-8
+switch CG.8.2 6-7
+switch CH.8.1 3-7
+switch CH.8.2 3-5
+switch CH.8.2 6-8
+switch CI.8.2 6-8
+switch DC.8.1 4-7
+switch DD.8.1 3-7
+switch DE.8.1 3-8
+switch DE.8.2 1-3
+switch DF.8.1 1-6
+switch DF.8.1 2-3
+switch DF.8.1 3-5
+switch DF.8.1 3-8
+switch DF.8.2 1-6
+switch DF.8.2 4-8
+switch DG.8.1 2-5
+switch DG.8.1 3-5
+switch DG.8.1 4-8
+switch DG.8.1 6-7
+switch DG.8.2 1-3
+switch DG.8.2 6-8
+switch DH.8.1 1-8
+switch DH.8.1 2-5
+switch DH.8.1 5-7
+switch DH.8.1 6-8
+switch DH.8.2 1-3
+switch ED.8.2 3-8
+switch EE.8.2 3-8
+switch EE.8.2 4-7
+switch EF.8.1 1-6
+switch EF.8.1 2-5
+switch EF.8.2 1-6
+switch EF.8.2 3-7
+switch EF.8.2 4-8
+switch EG.8.1 1-3
+switch EG.8.1 1-5
+switch EH.8.1 1-5
+switch EH.8.1 2-6
+switch EH.8.1 3-8
+switch EI.8.2 2-5

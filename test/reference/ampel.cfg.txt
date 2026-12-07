@@ -1,0 +1,262 @@
+# XC2064-Konfiguration aus nextpnr-himbaechel (arch/xc2064, Format: xc2064db/config.py)
+device XC2064
+package PC68
+bidi auto
+port P9 clk input
+iob P9 I:PAD
+mux P9.T off
+port P8 rst input
+iob P8 I:PAD
+mux P8.T off
+port P7 req input
+iob P7 I:PAD
+mux P7.T off
+port P59 red output
+iob P59 I:PAD
+mux P59.T on
+port P58 yellow output
+iob P58 I:PAD
+mux P58.T on
+port P57 green output
+iob P57 I:PAD
+mux P57.T on
+port P56 walk output
+iob P56 I:PAD
+mux P56.T on
+port P55 waiting output
+iob P55 I:PAD
+mux P55.T on
+clb AD BASE:FG F:A:B:C G:B:C:D LUTF:01 LUTG:1E X:G Y:F Q:LATCH SET: RES: CLK:
+clb AE BASE:FG F:A:C:D G:B:C:Q LUTF:F4 LUTG:00 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg AE timer[1]
+clb AF BASE:FG F:A:B:C G:B:C:Q LUTF:0B LUTG:00 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg AF timer[4]
+clb BD BASE:FG F:A:B:C G:B:C:Q LUTF:F1 LUTG:00 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg BD timer[2]
+clb BE BASE:FG F:A:B:Q G:B:C:D LUTF:AB LUTG:41 X:G Y:Q Q:FF SET: RES: CLK:K
+reg BE timer[0]
+clb BF BASE:FG F:B:C:Q G:A:C:D LUTF:00 LUTG:40 X:Q Y:G Q:LATCH SET: RES: CLK:
+clb BG BASE:FG F:B:C:D G:B:C:Q LUTF:D3 LUTG:00 X:F Y:Q Q:LATCH SET: RES: CLK:
+clb BH BASE:FG F:B:C:Q G:B:C:Q LUTF:44 LUTG:00 X:Q Y:F Q:LATCH SET: RES: CLK:
+clb CD BASE:FG F:B:C:Q G:B:C:D LUTF:00 LUTG:14 X:Q Y:G Q:LATCH SET: RES: CLK:
+clb CE BASE:FG F:A:C:D G:B:C:Q LUTF:0E LUTG:00 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg CE timer[3]
+clb CF BASE:FG F:B:C:D G:A:B:C LUTF:10 LUTG:D0 X:F Y:G Q:LATCH SET: RES: CLK:
+clb CG BASE:F F:A:C:D G:A:C:D LUTF:FF LUTG:F8 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg CG timer[5]
+clb CH BASE:FG F:B:C:Q G:A:B:Q LUTF:11 LUTG:88 X:G Y:F Q:LATCH SET: RES: CLK:
+clb DE BASE:F F:A:C:D G:A:C:D LUTF:00 LUTG:01 X:F Y:Q Q:LATCH SET: RES: CLK:
+clb DF BASE:F F:A:C:D G:A:C:D LUTF:10 LUTG:00 X:Q Y:F Q:LATCH SET: RES: CLK:
+clb DG BASE:F F:A:C:Q G:A:C:Q LUTF:00 LUTG:54 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg DG $techmap448$abc$434$blif$434$16.A[0]
+clb DH BASE:FG F:A:B:Q G:B:C:Q LUTF:14 LUTG:00 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg DH state[1]
+clb EF BASE:F F:A:C:Q G:A:C:Q LUTF:01 LUTG:10 X:Q Y:Q Q:FF SET: RES: CLK:K
+reg EF state[0]
+clb EG BASE:F F:A:C:D G:A:C:D LUTF:00 LUTG:01 X:F Y:Q Q:LATCH SET: RES: CLK:
+mux AD.A row.A.local.4
+mux AD.B col.D.local.5
+mux AD.C col.D.local.4
+mux AD.D row.B.io3
+mux AE.A row.A.local.3
+mux AE.C col.E.x
+mux AE.D row.B.local.1
+mux AE.K col.E.clk
+mux AF.A row.A.local.4
+mux AF.B col.F.local.5
+mux AF.C col.F.long.1
+mux AF.K col.F.clk
+mux BD.A row.B.long.1
+mux BD.B col.D.x
+mux BD.C col.D.local.1
+mux BD.K col.D.clk
+mux BE.A row.B.local.1
+mux BE.B col.E.local.1
+mux BE.C col.E.local.5
+mux BE.D row.C.local.4
+mux BE.K col.E.clk
+mux BF.A row.B.local.5
+mux BF.C col.F.long.2
+mux BF.D row.C.io3
+mux BG.B col.G.local.5
+mux BG.C col.G.local.2
+mux BG.D row.C.local.5
+mux BH.B col.H.local.3
+mux BH.C col.H.local.5
+mux CD.B col.D.local.5
+mux CD.C col.D.local.4
+mux CD.D row.D.local.1
+mux CE.A row.C.local.5
+mux CE.C col.E.local.3
+mux CE.D row.D.long.1
+mux CE.K col.E.clk
+mux CF.A row.C.local.5
+mux CF.B col.F.local.5
+mux CF.C col.F.local.1
+mux CF.D row.D.local.5
+mux CG.A row.C.long.1
+mux CG.B col.G.local.6
+mux CG.C col.G.local.5
+mux CG.D row.D.long.1
+mux CG.K col.G.clk
+mux CH.A row.C.local.5
+mux CH.B col.H.local.4
+mux CH.C col.H.local.5
+mux CLK.AA.I P9
+mux DE.A row.D.io4
+mux DE.B col.E.local.5
+mux DE.C col.E.local.3
+mux DE.D row.E.local.1
+mux DF.A row.D.local.1
+mux DF.B col.F.local.5
+mux DF.C col.F.local.1
+mux DF.D row.E.local.4
+mux DG.A row.D.local.4
+mux DG.B col.G.local.1
+mux DG.C col.G.local.2
+mux DG.K col.G.clk
+mux DH.A row.D.long.1
+mux DH.B col.H.x
+mux DH.K col.H.clk
+mux EF.A row.E.local.3
+mux EF.B col.F.local.4
+mux EF.C col.F.long.1
+mux EF.K col.F.clk
+mux EG.A row.E.local.4
+mux EG.B col.G.local.2
+mux EG.C col.G.local.4
+mux EG.D row.F.local.1
+mux P55.O row.D.local.1
+mux P56.O col.I.local.3
+mux P57.O row.C.local.1
+mux P58.O row.B.local.5
+mux P59.O row.B.local.4
+pip col.A.clbr2:row.A.long.2
+pip col.B.clbl2:row.A.long.3
+pip col.B.local.1:row.A.local.5
+pip col.D.local.1:row.D.long.1
+pip col.D.local.5:row.B.local.3
+pip col.D.local.5:row.D.local.4
+pip col.E.local.1:row.B.long.1
+pip col.E.local.3:row.A.y
+pip col.E.local.3:row.C.y
+pip col.E.local.4:row.B.io6
+pip col.E.local.5:row.D.local.0
+pip col.E.local.6:row.B.local.3
+pip col.E.local.6:row.C.local.4
+pip col.F.local.1:row.B.y
+pip col.F.local.2:row.C.io6
+pip col.F.local.3:row.A.y
+pip col.F.local.4:row.D.io6
+pip col.F.local.5:row.B.local.3
+pip col.F.local.5:row.E.local.3
+pip col.F.local.6:row.C.local.3
+pip col.F.long.1:row.A.long.2
+pip col.F.long.2:row.F.local.4
+pip col.G.local.1:row.A.long.3
+pip col.G.local.1:row.D.long.1
+pip col.G.local.2:row.A.io6
+pip col.G.local.3:row.B.y
+pip col.G.local.3:row.D.y
+pip col.G.local.3:row.E.y
+pip col.G.local.4:row.B.long.1
+pip col.G.local.4:row.C.io6
+pip col.G.local.4:row.E.long.1
+pip col.G.local.5:row.C.local.3
+pip col.G.local.5:row.D.local.3
+pip col.G.local.5:row.E.y
+pip col.G.local.6:row.E.local.4
+pip col.G.long.2:row.B.y
+pip col.G.long.2:row.D.local.4
+pip col.H.local.2:row.B.io6
+pip col.H.local.2:row.C.io6
+pip col.H.local.2:row.D.io6
+pip col.H.local.2:row.E.io6
+pip col.H.local.5:row.C.local.0
+pip col.H.local.5:row.D.local.3
+pip col.H.local.5:row.D.local.4
+pip col.H.local.6:row.B.local.4
+pip col.I.local.1:row.C.y
+pip col.I.local.3:row.B.y
+pip col.I.local.3:row.D.y
+pip col.I.local.4:row.C.b
+pip col.I.local.4:row.C.long.1
+pip col.I.local.4:row.E.long.1
+switch AE.8.2 5-7
+switch AF.8.2 4-8
+switch AG.8.2 6-7
+switch BB.8.1 1-3
+switch BC.8.1 3-8
+switch BD.8.1 3-8
+switch BD.8.1 6-8
+switch BD.8.2 2-4
+switch BD.8.2 3-5
+switch BE.8.1 3-8
+switch BE.8.1 4-7
+switch BE.8.2 1-8
+switch BE.8.2 2-5
+switch BE.8.2 3-7
+switch BF.8.1 6-7
+switch BF.8.2 1-6
+switch BF.8.2 1-8
+switch BG.8.1 1-6
+switch BG.8.1 2-5
+switch BG.8.1 4-7
+switch BG.8.2 1-6
+switch BG.8.2 4-7
+switch BH.8.1 5-7
+switch BH.8.2 3-7
+switch BH.8.2 4-6
+switch CD.8.1 1-5
+switch CD.8.2 2-5
+switch CE.8.1 4-6
+switch CE.8.2 2-5
+switch CF.8.1 1-7
+switch CF.8.2 1-8
+switch CF.8.2 3-7
+switch CF.8.2 4-6
+switch CG.8.1 1-6
+switch CG.8.1 2-5
+switch CG.8.1 5-7
+switch CG.8.2 1-8
+switch CG.8.2 2-6
+switch CG.8.2 3-5
+switch CG.8.2 4-7
+switch CH.8.1 5-7
+switch CH.8.2 1-5
+switch CH.8.2 4-8
+switch CI.8.1 6-8
+switch CI.8.2 1-6
+switch DD.8.1 2-6
+switch DE.8.1 1-6
+switch DE.8.1 3-8
+switch DE.8.2 2-6
+switch DE.8.2 4-8
+switch DF.8.1 1-6
+switch DF.8.1 2-8
+switch DF.8.1 4-6
+switch DF.8.2 1-5
+switch DF.8.2 3-7
+switch DF.8.2 4-5
+switch DF.8.2 6-7
+switch DG.8.1 1-5
+switch DG.8.1 2-8
+switch DG.8.1 3-7
+switch DG.8.2 1-6
+switch DG.8.2 2-8
+switch DH.8.1 2-8
+switch DH.8.1 3-5
+switch DH.8.1 4-7
+switch DH.8.2 2-6
+switch DI.8.2 6-8
+switch EE.8.1 1-3
+switch EF.8.2 1-5
+switch EF.8.2 2-3
+switch EG.8.1 2-5
+switch EG.8.1 4-7
+switch EH.8.1 2-6
+switch EH.8.1 5-7
+switch EH.8.2 1-8
+switch EI.8.2 1-5
+switch FG.8.2 1-8
+switch FH.8.1 1-8

@@ -53,6 +53,8 @@ python3 arch/xc2064/tools/xc2064lca design.cfg.txt -o DESIGN.LCA   # then in DOS
 python3 arch/xc2064/tools/xc2064pack design.cfg.txt -o design.rbt --compare DESIGN.RBT
 ```
 
+Since 2026-12-02 MAKEBITS's bitstreams for 21 cases are stored in `test/reference`, and `test/bitstreams.sh`
+repeats this comparison on every run without DOSBox (see [MAKEBITS references](testing.md#makebits-references-testreference)).
 Without DOSBox, the regression test checks the LCA of each run against that run's bitstream (column *LCA*,
 see [Regression test](testing.md)).
 

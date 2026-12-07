@@ -1,0 +1,78 @@
+;: LATCH_SR-P9P11.LCA (2064PC68-70), xc2064lca (arch/xc2064)
+Version 2
+Design 2064PC68 8 0
+Speed -70
+Addnet N0 AB.X AC.A 
+Program N0 {61G163} {51G155} {52G163} {51G162} 
+Addnet N1 AB.Y PAD9.O 
+Program N1 {90G158} {50G151} {50G143} {52G142} {72G142} {69G142} {90G143} {89G142} 
+Addnet N2 AC.X PAD8.O 
+Program N2 {82G167} {68G155} {69G167} {68G165} 
+Addnet N3 AE.Y PAD7.O 
+Program N3 {78G163} {110G151} {92G163} {89G163} {110G162} {109G163} 
+Addnet N4 CLK.AA.O AC.K AE.K 
+Program N4 {57G152} {97G152} 
+Addnet N5 PAD1.I CLK.AA.I 
+Program N5 {16G156} 
+Addnet N6 PAD3.I AB.C 
+Program N6 {31G153} {31G157} 
+Addnet N7 PAD4.I AB.A AC.D 
+Program N7 {41G163} {61G145} {43G163} {47G160} {47G146} {49G145} 
+Addnet N8 PAD5.I AC.B AE.A 
+Program N8 {58G154} {101G161} {59G161} 
+Addnet N9 PAD58.I AB.K 
+Program N9 {36G152} {6G149} {36G145} {6G146} {7G144} {29G145} {26G144} 
+Addnet N10 PAD6.I AB.B AC.C AE.B 
+Program N10 {33G154} {53G153} {88G154} {33G166} {53G166} {67G160} {49G166} {46G166} {69G166} {67G165} {67G165} {66G166} {88G165} {86G166} 
+Editblk PAD1
+Base IO
+Config I:PAD BUF: 
+Endblk
+Editblk PAD3
+Base IO
+Config I:PAD BUF: 
+Endblk
+Editblk PAD4
+Base IO
+Config I:PAD BUF: 
+Endblk
+Editblk PAD5
+Base IO
+Config I:PAD BUF: 
+Endblk
+Editblk PAD6
+Base IO
+Config I:PAD BUF: 
+Endblk
+Editblk PAD7
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD8
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD9
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD58
+Base IO
+Config I:PAD BUF: 
+Endblk
+Editblk AB
+Base FG
+Config X:G Y:Q F:B:C:Q G:A:C:Q Q:LATCH SET: RES: CLK:K 
+Equate F = (B*~C*~Q)+(B*C*~Q)+(B*~C*Q)+(B*C*Q)
+Equate G = (~A*C*~Q)+(~A*C*Q)
+Endblk
+Editblk AC
+Base FG
+Config X:Q Y:Q F:B:C:Q G: Q:FF SET:A RES:D CLK:K 
+Equate F = (B*C*~Q)+(B*C*Q)
+Endblk
+Editblk AE
+Base FG
+Config X:Q Y:Q F:A:B:Q G: Q:FF SET: RES: CLK:K:NOT 
+Equate F = (A*~B*~Q)+(~A*B*~Q)+(A*~B*Q)+(~A*B*Q)
+Endblk

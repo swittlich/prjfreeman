@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: ISC
+# Copyright (C) 2026 Sebastian Wittlich
+# Cases of the MAKEBITS references (test/reference.sh): every example once with its PCF and once without the
+# clock buffers, the clocks on the second buffer pads P11 (GCLK) and P46 (ACLK), and two other packages.
+# PCF "-": none. Options are passed to nextpnr.
+# case          design               PCF                              nextpnr options
+ampel           examples/ampel.v     examples/ampel.pcf
+ampel-nc        examples/ampel.v     examples/ampel.pcf               --vopt noclkbuf
+bcd7seg         examples/bcd7seg.v   examples/bcd7seg.pcf
+bcd7seg-nc      examples/bcd7seg.v   examples/bcd7seg.pcf             --vopt noclkbuf
+blinky          examples/blinky.v    examples/blinky.pcf
+blinky-nc       examples/blinky.v    examples/blinky.pcf              --vopt noclkbuf
+inreg           examples/inreg.v     examples/inreg.pcf
+inreg-nc        examples/inreg.v     examples/inreg.pcf               --vopt noclkbuf
+latch_sr        examples/latch_sr.v  examples/latch_sr.pcf
+latch_sr-nc     examples/latch_sr.v  examples/latch_sr.pcf            --vopt noclkbuf
+shiftreg        examples/shiftreg.v  examples/shiftreg.pcf
+shiftreg-nc     examples/shiftreg.v  examples/shiftreg.pcf            --vopt noclkbuf
+tristate        examples/tristate.v  examples/tristate.pcf
+tristate-nc     examples/tristate.v  examples/tristate.pcf            --vopt noclkbuf
+uart_tx         examples/uart_tx.v   examples/uart_tx.pcf
+uart_tx-nc      examples/uart_tx.v   examples/uart_tx.pcf             --vopt noclkbuf
+blinky-p11      examples/blinky.v    test/reference/blinky-p11.pcf
+latch_sr-p46    examples/latch_sr.v  test/reference/latch_sr-p46.pcf
+latch_sr-p9p11  examples/latch_sr.v  test/reference/latch_sr-p9p11.pcf
+latch_sr-pg68   examples/latch_sr.v  -                                --vopt package=PG68
+blinky-pd48     examples/blinky.v    -                                --vopt package=PD48

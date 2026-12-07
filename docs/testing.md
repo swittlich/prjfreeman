@@ -92,7 +92,26 @@ Environment variables: `SEEDS="1 2 3"` (in addition to the default seed; empty: 
 ## Bitstream tools (`test/bitstreams.sh`)
 
 `test/bitstreams.sh [file.BIT|file.RBT …]` runs the cross-checks of the data sources (`python3 -m xc2064db`),
-then for every XACT bitstream (by default the ten from openxc2064 and Shirriff's `TEST1.RBT`) `xc2064unpack`
-and the round trip through `xc2064pack`, which must reproduce the original bit-exactly, and finally
-Shirriff's decoder (only with the Python package `quickjs`). The text files end up in
-`build/flows/xc2064/test/bitstreams/`. See [Data sources](data-sources.md) and [Bitstream](bitstream.md).
+then the MAKEBITS references (below), then for every XACT bitstream (by default the 21 references, the ten
+from openxc2064 and Shirriff's `TEST1.RBT`) `xc2064unpack` and the round trip through `xc2064pack`, which must
+reproduce the original bit-exactly, and finally Shirriff's decoder (only with the Python package `quickjs`).
+The text files end up in `build/flows/xc2064/test/bitstreams/`. See [Data sources](data-sources.md) and
+[Bitstream](bitstream.md).
+
+### MAKEBITS references (`test/reference`)
+
+For 21 cases (`test/reference/cases.txt`: every example with its PCF and with `--vopt noclkbuf`, clocks on P11
+and P46, the packages PG68 and PD48) the folder holds the configuration from nextpnr (`<case>.cfg.txt`), the
+LCA `xc2064lca` made from it (`<case>.lca`) and the bitstream that Xilinx's MAKEBITS made from that LCA
+(`<case>.rbt`). Without XACT, `test/bitstreams.sh` checks that `xc2064lca` still writes the same LCA and that
+`xc2064pack` turns the configuration into exactly MAKEBITS's bitstream; since the configurations are stored,
+the check does not depend on the nextpnr version. To renew them (after changes to nextpnr or new cases):
+
+```bash
+arch/xc2064/test/reference.sh cfg        # with yosys and nextpnr: <case>.cfg.txt and <case>.lca
+docker run --rm -v "$PWD:/repo" -w /repo xc2064-linux-docker-image:0.2 bash test/reference.sh makebits
+                                         # from the repo root, image with XACT in DOSBox: <case>.rbt
+```
+
+The image only runs XACT; neither XACT nor its files are in the repo, only the bitstreams it made from our
+own designs.

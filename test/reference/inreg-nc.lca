@@ -1,0 +1,122 @@
+;: INREG-NC.LCA (2064PC68-70), xc2064lca (arch/xc2064)
+Version 2
+Design 2064PC68 8 0
+Speed -70
+Addnet N0 AB.Y AD.A PAD18.O 
+Program N0 {81G163} {167G141} {53G164} {53G151} {72G163} {69G164} {92G164} {89G163} {110G162} {109G164} {110G143} {112G142} {132G142} {129G142} {152G141} {149G142} 
+Addnet N1 AC.Y BH.A PAD17.O 
+Program N1 {162G139} {166G139} {67G151} {67G139} {67G146} {67G143} 
+Addnet N2 AD.Y PAD32.O 
+Program N2 {142G12} {96G151} {96G12} 
+Addnet N3 BA.Y BE.A PAD19.O 
+Program N3 {102G145} {166G120} {27G120} {33G132} {34G144} {29G144} {28G143} {49G145} {46G144} {69G145} {66G145} {89G145} {86G145} {28G127} {27G124} 
+Addnet N4 BE.X PAD33.O 
+Program N4 {127G15} {115G136} {115G7} {127G8} {126G7} 
+Addnet N5 BH.Y PAD31.O 
+Program N5 {155G15} {155G144} {169G144} {169G132} 
+Addnet N6 CA.Y CG.A PAD20.O 
+Program N6 {142G123} {167G122} {33G113} {34G123} {52G123} {49G123} {72G123} {69G123} {92G123} {89G123} {112G123} {109G123} {132G123} {129G123} {152G122} {149G123} 
+Addnet N7 CG.X PAD34.O 
+Program N7 {136G14} {136G107} {148G117} {148G108} {146G107} 
+Addnet N8 PAD1.I AB.K AC.K BA.K CA.K PAD2.K PAD3.K PAD56.K PAD57.K 
+Program N8 {36G152} {56G152} {12G133} {12G114} {11G17} {167G161} {5G167} {11G145} {12G156} {18G167} {18G161} {36G167} {56G167} {29G167} {26G167} {49G167} {46G167} {5G146} {7G145} 
+Addnet N9 PAD2.I AC.B BH.B 
+Program N9 {50G154} {153G135} {23G169} {30G160} {154G142} {176G169} {32G163} {30G162} {50G162} {49G163} {176G143} {174G142} 
+Addnet N10 PAD3.I AB.A AD.B 
+Program N10 {41G159} {70G154} {39G164} {52G163} {49G164} {70G162} {69G163} 
+Addnet N11 PAD56.I CA.A CG.B 
+Program N11 {22G123} {130G116} {17G123} {32G122} {29G123} {52G122} {49G122} {72G122} {69G122} {92G122} {89G122} {112G122} {109G122} {130G121} {129G122} 
+Addnet N12 PAD57.I BA.A BE.B 
+Program N12 {22G141} {90G135} {14G141} {32G142} {29G141} {52G141} {49G142} {72G141} {69G141} {90G140} {89G141} 
+Editblk PAD1
+Base IO
+Config I:PAD BUF: 
+Endblk
+Editblk PAD2
+Base IO
+Config I:Q BUF: 
+Endblk
+Editblk PAD3
+Base IO
+Config I:Q BUF: 
+Endblk
+Editblk PAD57
+Base IO
+Config I:Q BUF: 
+Endblk
+Editblk PAD17
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD18
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD56
+Base IO
+Config I:Q BUF: 
+Endblk
+Editblk PAD19
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD20
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD33
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD34
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD31
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD32
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk AB
+Base FG
+Config X:Q Y:Q F:A:C:Q G: Q:FF SET: RES: CLK:K 
+Equate F = (A*~C*~Q)+(A*C*~Q)+(A*~C*Q)+(A*C*Q)
+Endblk
+Editblk AC
+Base FG
+Config X:Q Y:Q F:B:C:Q G: Q:FF SET: RES: CLK:K 
+Equate F = (B*~C*~Q)+(B*C*~Q)+(B*~C*Q)+(B*C*Q)
+Endblk
+Editblk AD
+Base FG
+Config X:Q Y:F F:A:B:Q G: Q: SET: RES: CLK: 
+Equate F = (~A*B*~Q)+(~A*B*Q)
+Endblk
+Editblk BA
+Base FG
+Config X:Q Y:Q F:A:C:Q G: Q:FF SET: RES: CLK:K 
+Equate F = (A*~C*~Q)+(A*C*~Q)+(A*~C*Q)+(A*C*Q)
+Endblk
+Editblk BE
+Base FG
+Config X:F Y:Q F:A:B:Q G: Q: SET: RES: CLK: 
+Equate F = (~A*B*~Q)+(~A*B*Q)
+Endblk
+Editblk BH
+Base FG
+Config X:Q Y:G F: G:A:B:Q Q: SET: RES: CLK: 
+Equate G = (~A*B*~Q)+(~A*B*Q)
+Endblk
+Editblk CA
+Base FG
+Config X:Q Y:Q F:A:C:Q G: Q:FF SET: RES: CLK:K 
+Equate F = (A*~C*~Q)+(A*C*~Q)+(A*~C*Q)+(A*C*Q)
+Endblk
+Editblk CG
+Base FG
+Config X:F Y:Q F:A:B:Q G: Q: SET: RES: CLK: 
+Equate F = (~A*B*~Q)+(~A*B*Q)
+Endblk

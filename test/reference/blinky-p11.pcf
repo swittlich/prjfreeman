@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: ISC
+# Copyright (C) 2026 Sebastian Wittlich
+# blinky.v with the clock on P11, the second pad of the GCLK buffer (otherwise as examples/blinky.pcf)
+set_io clk     P11
+set_io rst     P8
+set_io leds[0] P7
+set_io leds[1] P6
+set_io leds[2] P5
+set_io leds[3] P4
+set_io leds[4] P3
+set_io leds[5] P2
+set_io leds[6] P68
+set_io leds[7] P67

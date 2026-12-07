@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: ISC
+# Copyright (C) 2026 Sebastian Wittlich
+# latch_sr.v with clk on P9 and en on P11, both pads of GCLK, otherwise as examples/latch_sr.pcf
+set_io clk  P9
+set_io en   P11
+set_io set  P7
+set_io rst  P6
+set_io d[0] P5
+set_io d[1] P4
+set_io q[0] P3
+set_io q[1] P2
+set_io q[2] P68

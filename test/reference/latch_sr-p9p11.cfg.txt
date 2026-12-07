@@ -1,0 +1,80 @@
+# XC2064-Konfiguration aus nextpnr-himbaechel (arch/xc2064, Format: xc2064db/config.py)
+device XC2064
+package PC68
+bidi auto
+port P9 clk input
+iob P9 I:PAD
+mux P9.T off
+port P7 set input
+iob P7 I:PAD
+mux P7.T off
+port P6 rst input
+iob P6 I:PAD
+mux P6.T off
+port P5 d[0] input
+iob P5 I:PAD
+mux P5.T off
+port P4 d[1] input
+iob P4 I:PAD
+mux P4.T off
+port P3 q[0] output
+iob P3 I:PAD
+mux P3.T on
+port P2 q[1] output
+iob P2 I:PAD
+mux P2.T on
+port P68 q[2] output
+iob P68 I:PAD
+mux P68.T on
+port P11 en input
+iob P11 I:PAD
+mux P11.T off
+clb AB BASE:FG F:B:C:Q G:A:C:Q LUTF:AA LUTG:44 X:G Y:Q Q:LATCH SET: RES: CLK:K
+reg AB q_lat
+clb AC BASE:FG F:B:C:Q G:B:C:Q LUTF:88 LUTG:00 X:Q Y:Q Q:FF SET:A RES:D CLK:K
+reg AC q_sr
+clb AE BASE:FG F:A:B:Q G:B:C:Q LUTF:66 LUTG:00 X:Q Y:Q Q:FF SET: RES: CLK:K:NOT
+reg AE q_neg
+mux AB.A row.A.local.4
+mux AB.B col.B.local.5
+mux AB.C col.B.local.4
+mux AB.K col.B.long.2
+mux AC.A row.A.local.4
+mux AC.B col.C.x
+mux AC.C col.C.local.5
+mux AC.D row.B.local.1
+mux AC.K col.C.clk
+mux AE.A row.A.long.3
+mux AE.B col.E.local.2
+mux AE.K col.E.clk
+mux CLK.AA.I P9
+mux P2.O row.A.local.1
+mux P3.O row.A.local.4
+mux P68.O col.E.local.3
+pip col.A.local.2:row.B.io2
+pip col.B.clbr2:row.A.local.4
+pip col.B.local.4:row.A.io4
+pip col.B.local.5:row.A.local.2
+pip col.B.long.2:row.B.local.1
+pip col.C.clbl2:row.A.long.3
+pip col.C.local.1:row.A.local.5
+pip col.C.local.3:row.A.y
+pip col.C.local.4:row.A.io6
+pip col.C.local.5:row.A.local.2
+pip col.D.local.1:row.A.local.5
+pip col.D.local.2:row.A.io6
+pip col.F.local.3:row.A.y
+switch AC.8.1 4-7
+switch AC.8.2 4-5
+switch AD.8.1 3-5
+switch AD.8.1 4-6
+switch AD.8.1 6-7
+switch AE.8.1 5-7
+switch AE.8.2 4-7
+switch AF.8.2 6-7
+switch BA.8.1 2-4
+switch BB.8.1 3-7
+switch BC.8.1 1-3
+switch BC.8.2 1-3
+switch BD.8.2 3-8
+switch BE.8.2 1-8

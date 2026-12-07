@@ -1,0 +1,189 @@
+;: AMPEL.LCA (2064PC68-70), xc2064lca (arch/xc2064)
+Version 2
+Design 2064PC68 8 0
+Speed -70
+Addnet N0 AD.X BD.B 
+Program N0 {78G135} 
+Addnet N1 AD.Y CD.C 
+Program N1 {71G115} {90G151} {72G142} {71G140} {90G143} {89G142} {71G124} {71G121} 
+Addnet N2 AE.Y AD.C BE.D DE.B 
+Program N2 {71G153} {101G123} {93G97} {93G108} {94G123} {110G151} {71G143} {72G141} {92G142} {89G141} {110G143} {110G140} {110G143} {109G142} {110G124} {109G123} 
+Addnet N3 AF.X BG.C CF.B DF.A 
+Program N3 {128G134} {113G116} {122G107} {114G125} {128G155} {128G146} {128G143} {128G127} {128G124} {128G124} {126G125} {128G108} {126G107} 
+Addnet N4 BD.X AD.A AD.D DE.C 
+Program N4 {81G163} {81G148} {90G96} {91G136} {91G162} {89G163} {91G143} {91G140} {91G124} {91G121} {91G105} {90G102} 
+Addnet N5 BE.X AE.C 
+Program N5 {98G153} 
+Addnet N6 BE.Y AD.B BE.C DE.D 
+Program N6 {73G154} {93G134} {101G88} {73G144} {94G144} {107G132} {89G144} {86G144} {107G143} {106G144} {89G125} {87G124} {107G127} {106G125} {87G108} {87G105} {87G89} {89G88} 
+Addnet N7 BF.Y AE.A AF.A CE.A DG.A 
+Program N7 {101G164} {121G163} {102G122} {142G104} {130G132} {136G132} {136G104} {112G163} {109G164} {130G162} {129G163} {130G143} {130G140} {112G123} {109G122} {130G124} {129G123} 
+Addnet N8 BG.X AF.B 
+Program N8 {113G154} {113G144} {148G136} {129G144} {126G144} {148G143} {146G144} 
+Addnet N9 BH.Y PAD20.O 
+Program N9 {175G117} {175G132} {175G124} {175G121} 
+Addnet N10 CD.Y CE.C 
+Program N10 {90G115} {90G113} 
+Addnet N11 CE.X CD.D DE.A 
+Program N11 {81G107} {102G100} {108G117} {89G107} {86G107} {108G108} {106G107} 
+Addnet N12 CF.X BF.D CD.B CH.A EF.B 
+Program N12 {121G129} {73G116} {162G122} {111G78} {73G104} {131G117} {132G123} {131G121} {152G122} {149G123} {92G103} {89G104} {112G104} {109G103} {110G102} {109G103} {131G105} {129G104} {110G86} {111G83} 
+Addnet N13 CF.Y CG.B 
+Program N13 {134G116} 
+Addnet N14 CG.X BG.B CF.C DF.C 
+Program N14 {133G135} {107G115} {107G96} {133G125} {148G117} {148G124} {146G125} {107G108} {107G105} {109G106} {107G105} {129G107} {126G106} {148G108} {146G107} 
+Addnet N15 CH.X CG.A DH.B 
+Program N15 {142G120} {158G97} {176G116} {176G120} 
+Addnet N16 CH.Y PAD19.O 
+Program N16 {166G126} {172G113} {172G124} {171G126} 
+Addnet N17 CLK.AA.O AE.K AF.K BD.K BE.K CE.K CG.K DG.K DH.K EF.K 
+Program N17 {97G152} {117G152} {77G133} {97G133} {97G114} {137G114} {137G95} {157G95} {117G76} 
+Addnet N18 DE.X BG.D CF.A CF.D DF.D 
+Program N18 {141G122} {122G122} {121G103} {121G85} {111G98} {112G122} {110G121} {132G122} {129G122} {110G105} {111G102} {112G103} {111G102} {111G86} {112G85} 
+Addnet N19 DF.Y BD.A BE.B 
+Program N19 {82G139} {87G135} {87G139} {130G94} {131G139} {131G124} {130G121} {130G105} {130G102} 
+Addnet N20 DG.X EG.D PAD21.O 
+Program N20 {141G69} {166G107} {148G98} {149G107} {148G105} {148G89} {147G86} {147G70} {146G69} 
+Addnet N21 DH.Y BF.A BH.C CG.C CH.C EG.C PAD17.O 
+Program N21 {122G141} {153G134} {133G115} {153G115} {131G77} {166G142} {131G82} {133G106} {153G127} {153G106} {153G104} {154G142} {175G94} {176G82} {132G141} {129G141} {152G142} {149G141} {149G106} {146G106} {175G102} {174G104} {175G86} {176G83} 
+Addnet N22 EF.Y BF.C BH.B CH.B EG.A PAD18.O 
+Program N22 {116G134} {150G135} {151G116} {142G85} {167G141} {116G66} {130G75} {133G75} {134G85} {152G141} {150G140} {150G124} {151G121} {151G105} {150G102} {150G86} {149G85} {130G67} {129G66} 
+Addnet N23 EG.X DF.B EF.A 
+Program N23 {113G97} {122G87} {113G87} {148G79} {129G87} {126G87} {148G86} {146G87} 
+Addnet N24 PAD1.I CLK.AA.I 
+Program N24 {16G156} 
+Addnet N25 PAD2.I AE.D AF.C BD.C BE.A CE.D CG.D DG.B DH.A EF.C 
+Program N25 {101G145} {115G153} {67G134} {102G145} {101G101} {141G101} {127G97} {162G101} {115G77} {23G169} {27G160} {67G101} {115G169} {127G101} {27G146} {29G145} {49G145} {46G145} {69G145} {66G145} {67G143} {66G145} {89G145} {86G145} {67G127} {68G124} {68G108} {67G105} 
+Addnet N26 PAD3.I DG.C EG.B 
+Program N26 {128G96} {128G78} {39G161} {127G161} {127G146} {127G143} {127G127} {127G124} {127G108} {128G105} {128G89} {128G86} 
+Editblk PAD1
+Base IO
+Config I:PAD BUF: 
+Endblk
+Editblk PAD2
+Base IO
+Config I:PAD BUF: 
+Endblk
+Editblk PAD3
+Base IO
+Config I:PAD BUF: 
+Endblk
+Editblk PAD17
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD18
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD19
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD20
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk PAD21
+Base IO
+Config I:PAD BUF:ON 
+Endblk
+Editblk AD
+Base FG
+Config X:G Y:F F:A:B:C G:B:C:D Q: SET: RES: CLK: 
+Equate F = (~A*~B*~C)
+Equate G = (B*~C*~D)+(~B*C*~D)+(B*C*~D)+(~B*~C*D)
+Endblk
+Editblk AE
+Base FG
+Config X:Q Y:Q F:A:C:D G: Q:FF SET: RES: CLK:K 
+Equate F = (~A*C*~D)+(~A*~C*D)+(A*~C*D)+(~A*C*D)+(A*C*D)
+Endblk
+Editblk AF
+Base FG
+Config X:Q Y:Q F:A:B:C G: Q:FF SET: RES: CLK:K 
+Equate F = (~A*~B*~C)+(A*~B*~C)+(A*B*~C)
+Endblk
+Editblk BD
+Base FG
+Config X:Q Y:Q F:A:B:C G: Q:FF SET: RES: CLK:K 
+Equate F = (~A*~B*~C)+(~A*~B*C)+(A*~B*C)+(~A*B*C)+(A*B*C)
+Endblk
+Editblk BE
+Base FG
+Config X:G Y:Q F:A:B:Q G:B:C:D Q:FF SET: RES: CLK:K 
+Equate F = (~A*~B*~Q)+(A*~B*~Q)+(A*B*~Q)+(A*~B*Q)+(A*B*Q)
+Equate G = (~B*~C*~D)+(~B*C*D)
+Endblk
+Editblk BF
+Base FG
+Config X:Q Y:G F: G:A:C:D Q: SET: RES: CLK: 
+Equate G = (~A*C*D)
+Endblk
+Editblk BG
+Base FG
+Config X:F Y:Q F:B:C:D G: Q: SET: RES: CLK: 
+Equate F = (~B*~C*~D)+(B*~C*~D)+(~B*~C*D)+(~B*C*D)+(B*C*D)
+Endblk
+Editblk BH
+Base FG
+Config X:Q Y:F F:B:C:Q G: Q: SET: RES: CLK: 
+Equate F = (~B*C*~Q)+(~B*C*Q)
+Endblk
+Editblk CD
+Base FG
+Config X:Q Y:G F: G:B:C:D Q: SET: RES: CLK: 
+Equate G = (~B*C*~D)+(~B*~C*D)
+Endblk
+Editblk CE
+Base FG
+Config X:Q Y:Q F:A:C:D G: Q:FF SET: RES: CLK:K 
+Equate F = (A*~C*~D)+(~A*C*~D)+(A*C*~D)
+Endblk
+Editblk CF
+Base FG
+Config X:F Y:G F:B:C:D G:A:B:C Q: SET: RES: CLK: 
+Equate F = (~B*~C*D)
+Equate G = (~A*~B*C)+(~A*B*C)+(A*B*C)
+Endblk
+Editblk CG
+Base F
+Config X:Q Y:Q F:A:C:D:B Q:FF SET: RES: CLK:K 
+Equate F = (A*C*~D*~B)+(~A*~C*D*~B)+(A*~C*D*~B)+(~A*C*D*~B)+(A*C*D*~B)+(~A*~C*~D*B)+(A*~C*~D*B)+(~A*C*~D*B)+(A*C*~D*B)+(~A*~C*D*B)+(A*~C*D*B)+(~A*C*D*B)+(A*C*D*B)
+Endblk
+Editblk CH
+Base FG
+Config X:G Y:F F:B:C:Q G:A:B:Q Q: SET: RES: CLK: 
+Equate F = (~B*~C*~Q)+(~B*~C*Q)
+Equate G = (A*B*~Q)+(A*B*Q)
+Endblk
+Editblk DE
+Base F
+Config X:F Y:Q F:A:C:D:B Q: SET: RES: CLK: 
+Equate F = (~A*~C*~D*~B)
+Endblk
+Editblk DF
+Base F
+Config X:Q Y:F F:A:C:D:B Q: SET: RES: CLK: 
+Equate F = (~A*~C*D*B)
+Endblk
+Editblk DG
+Base F
+Config X:Q Y:Q F:A:C:Q:B Q:FF SET: RES: CLK:K 
+Equate F = (~A*C*~Q*~B)+(~A*~C*Q*~B)+(~A*C*Q*~B)
+Endblk
+Editblk DH
+Base FG
+Config X:Q Y:Q F:A:B:Q G: Q:FF SET: RES: CLK:K 
+Equate F = (~A*B*~Q)+(~A*~B*Q)
+Endblk
+Editblk EF
+Base F
+Config X:Q Y:Q F:A:C:Q:B Q:FF SET: RES: CLK:K 
+Equate F = (~A*~C*Q*~B)+(~A*~C*~Q*B)
+Endblk
+Editblk EG
+Base F
+Config X:F Y:Q F:A:C:D:B Q: SET: RES: CLK: 
+Equate F = (~A*~C*~D*~B)
+Endblk
