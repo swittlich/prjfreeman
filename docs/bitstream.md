@@ -3,7 +3,7 @@
 From a routed design, nextpnr writes the configuration as text (`--vopt out=`), and `tools/xc2064pack`
 turns it into a bitstream in XACT's RBT or BIT format. The reverse direction, `tools/xc2064unpack`, turns
 real bitstreams back into text. The generated bitstreams run on a real XC2064-70 (PC68) on the
-[Mega shield](../hardware/mega-shield/mega-shield.md); what that confirms and what is still open is in
+[Mega shield](../hardware/mega-shield/Readme.md); what that confirms and what is still open is in
 [Development stages](development-stages.md) (stage 14 and open items).
 
 ## Generating a bitstream
@@ -64,8 +64,8 @@ carries the text-format lines for the routing as extra data (from `xc2064db.grap
 ## Tools
 
 ```bash
-python3 arch/xc2064/tools/xc2064unpack TEST1.RBT -o TEST1.txt   # bitstream -> text (aborts on unknown bits)
-python3 arch/xc2064/tools/xc2064pack TEST1.txt -o T.rbt --compare TEST1.RBT   # text -> bitstream, comparison
-cd arch/xc2064 && python3 -m xc2064db                            # coverage and cross-checks of the data sources
-arch/xc2064/test/bitstreams.sh                                   # everything for all XACT bitstreams and TEST1.RBT
+python3 arch/xc2064/tools/xc2064unpack design.rbt -o design.txt   # bitstream -> text (aborts on unknown bits)
+python3 arch/xc2064/tools/xc2064pack design.txt -o d.rbt --compare design.rbt   # text -> bitstream, comparison
+cd arch/xc2064 && python3 -m xc2064db                              # coverage and consistency of the chip data
+arch/xc2064/test/bitstreams.sh                                     # everything for the MAKEBITS references in test/reference
 ```

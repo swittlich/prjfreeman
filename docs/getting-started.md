@@ -1,13 +1,11 @@
 # Getting started
 
 This repo is the `arch/xc2064` part of the repo that builds nextpnr and yosys (`scripts/build-nextpnr.sh`).
-All paths in this documentation are relative to that repo's root. The data sources
-[shirriff/xc2064](https://github.com/shirriff/xc2064) and [rates37/openxc2064](https://github.com/rates37/openxc2064)
-are submodules under `external/`, at the commits listed in [Data sources](data-sources.md#submodules):
+All paths in this documentation are relative to that repo's root. The chip data are in `xc2064db/die.py`
+(origin: [Data sources](data-sources.md#origin-of-the-data)), so the repo needs nothing else:
 
 ```bash
-git clone --recurse-submodules https://github.com/swittlich/prjfreeman arch/xc2064   # fresh clone, with submodules
-git -C arch/xc2064 submodule update --init                                            # already cloned: fetch the submodules
+git clone https://github.com/swittlich/prjfreeman arch/xc2064
 ```
 
 ## Running the flow
@@ -19,7 +17,7 @@ SEED=1 arch/xc2064/flow.sh                  # with a fixed nextpnr seed (without
 arch/xc2064/flow.sh arch/xc2064/examples/latch_sr.v   # a different design
 arch/xc2064/flow.sh --gui                   # with the nextpnr GUI: Pack, Place, Route via the toolbar
 arch/xc2064/test/run.sh                     # regression test (see testing.md)
-arch/xc2064/test/bitstreams.sh              # check data sources, xc2064unpack, xc2064pack and Shirriff's decoder with XACT bitstreams
+arch/xc2064/test/bitstreams.sh              # chip data, xc2064lca, xc2064pack and xc2064unpack against MAKEBITS's bitstreams
 nextpnr-himbaechel --device XC2064 --json build/flows/xc2064/blinky.pnr.json --gui   # view the routed result
 ```
 

@@ -1,7 +1,7 @@
 # Cross-checks with XACT
 
 Xilinx's own software, XACT 5.2.0, runs without a dongle in a DOSBox outside the repo and serves only as a
-black box (see [Data sources](data-sources.md#submodules)): MAKEBITS supplies the codes of the clock buffer
+black box (see [Data sources](data-sources.md#references)): MAKEBITS supplies the codes of the clock buffer
 inputs and a bit-exact cross-check for `xc2064pack`, XNFMAP and MAP2LCA a comparison for the mapping onto CLBs.
 
 ## Clock buffer inputs (MAKEBITS)

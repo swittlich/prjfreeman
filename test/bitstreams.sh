@@ -2,18 +2,17 @@
 # SPDX-License-Identifier: ISC
 # Copyright (C) 2026 Sebastian Wittlich
 # Test of the bitstream tools with real bitstreams from Xilinx's XACT: the MAKEBITS references in test/reference
-# (test/reference.sh), the bitstreams from openxc2064 (bitstream/XACT_comparisons, hardware/bitstreams/AND_OR.BIT)
-# and Shirriff's TEST1.RBT.
+# (made with test/reference.sh).
 #   test/bitstreams.sh [file.BIT|file.RBT ...]
 # Checks:
-#   - python3 -m xc2064db: cross-checks of the data sources (bit map, lines, switch matrices, CLB muxes)
+#   - python3 -m xc2064db: consistency of the chip data (bit map, lines, switch matrices, CLB muxes, graph) and
+#     the direction of the repowering buffers in the XACT bitstreams
 #   - MAKEBITS references (only without arguments): xc2064lca writes the same LCA from <case>.cfg.txt as the one
 #     MAKEBITS got, and xc2064pack turns <case>.cfg.txt into exactly MAKEBITS's bitstream <case>.rbt
 #   - xc2064unpack per bitstream: every programmed bit and every mux code is in the bit map
 #   - round trip: xc2064pack turns the text back into a bitstream that is bit-identical to the original
-#   - xc2064shirriff: Shirriff's decoder (JavaScript in QuickJS) decodes every bitstream like the package
-#     (only with the Python package quickjs)
-# Afterwards the text files are in build/flows/xc2064/test/bitstreams/.
+# Without arguments the bitstreams are the references; afterwards the text files are in
+# build/flows/xc2064/test/bitstreams/.
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ARCH="$(dirname "$HERE")"
 source "$ARCH/../../scripts/lib.sh"
@@ -24,14 +23,14 @@ files=("$@")
 refs=()
 if [[ ${#files[@]} -eq 0 ]]; then
 	refs=("$REF"/*.cfg.txt)
-	files=("$REF"/*.rbt "$ARCH"/external/openxc2064/bitstream/XACT_comparisons/*.BIT
-		"$ARCH"/external/openxc2064/hardware/bitstreams/AND_OR.BIT "$ARCH"/external/shirriff-xc2064/obsolete/test/TEST1.RBT)
+	files=("$REF"/*.rbt)
 fi
+for i in "${!files[@]}"; do files[i]="$(realpath "${files[i]}")"; done
 mkdir -p "$OUT/reference"
 failed=0
 
-log "Cross-checks of the data sources (python3 -m xc2064db)"
-if ! (cd "$ARCH" && python3 -m xc2064db >"$OUT/xc2064db.log" 2>&1); then
+log "Chip data and buffer directions (python3 -m xc2064db)"
+if ! (cd "$ARCH" && python3 -m xc2064db "${files[@]}" >"$OUT/xc2064db.log" 2>&1); then
 	cat "$OUT/xc2064db.log"
 	failed=$((failed + 1))
 else
@@ -79,16 +78,6 @@ for f in "${files[@]}"; do
 		failed=$((failed + 1))
 	fi
 done
-
-if python3 -c "import quickjs" 2>/dev/null; then
-	log "Cross-check with Shirriff's decoder (xc2064shirriff)"
-	rc=0
-	python3 "$ARCH/tools/xc2064shirriff" "${files[@]}" 2>"$OUT/shirriff.log" || rc=$?
-	sed 's/^xc2064shirriff: /  /' "$OUT/shirriff.log"
-	[[ $rc -eq 0 ]] || failed=$((failed + 1))
-else
-	warn "Python package quickjs missing: no cross-check with Shirriff's decoder (pip install quickjs)"
-fi
 
 log "${#refs[@]} MAKEBITS references, ${#files[@]} bitstreams, $failed errors. Text files: $OUT"
 [[ $failed -eq 0 ]]

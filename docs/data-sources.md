@@ -6,8 +6,8 @@
 - Ken Shirriff, [Reverse-engineering the first FPGA chip, the XC2064](https://www.righto.com/2020/09/reverse-engineering-first-fpga-chip.html)
 - his bitstream decoder [shirriff/xc2064](https://github.com/shirriff/xc2064), whose `clb.js` and `iob.js`
   supplied the input multiplexers of the CLBs, the options of the storage element, the pad table and the
-  multiplexers and PIPs of the IOBs; the decoder itself runs without a browser as a cross-check
-  (`tools/xc2064shirriff`, see [Testing](testing.md#cross-check-with-shirriffs-decoder))
+  multiplexers and PIPs of the IOBs; until 2026-12-02 the decoder itself also ran as a cross-check
+  (`tools/xc2064shirriff`)
 - [rates37/openxc2064](https://github.com/rates37/openxc2064) with bitstreams from Xilinx's XACT
 - Xilinx *The Programmable Logic Data Book* 1994 ([bitsavers](https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/xilinx/_dataBooks/1994_Xilinx_Programmable_Logic_Data_Book.pdf)),
   XC2000 section pp. 2-216 to 2-222: component availability and the timing tables of CLB and IOB (-70, -100, -130)
@@ -18,15 +18,17 @@
   `XNFMAP` and `MAP2LCA` for comparing the mapping onto CLBs (see [XNF for XACT](xact.md#xnf-for-xact-toolsxc2064xnf))
 - further prior work: [JohnDMcMaster/project2064](https://github.com/JohnDMcMaster/project2064)
 
-## Submodules
+## Origin of the data
 
-The path to a real [bitstream](bitstream.md) builds on two submodules in `external/`. Nothing is changed in
-the submodules themselves; both are only read.
+The chip data are kept as Python in `xc2064db/die.py` (see [below](#the-xc2064db-package)); the repo needs no
+other repository. Until 2026-12-02 both repositories below were submodules in `external/`: Shirriff's files were
+read at build time, and both served as cross-checks. Before they were removed, `die.py` was checked against them
+bit for bit, and the XACT bitstreams were replaced by our own [MAKEBITS references](testing.md#makebits-references-testreference).
 
-| Submodule | Commit | Used |
+| Repository | Commit | Used |
 |---|---|---|
-| `shirriff-xc2064` ([shirriff/xc2064](https://github.com/shirriff/xc2064)) | `4d35c218` (2021-05-25) | `html/XC2064-def.txt` (name of each of the 11,360 bits), `html/draw.js` (line names and their positions), `html/clb.js` (CLB input muxes), `html/iob.js` (IOBs), `obsolete/test/TEST1.RBT` with `TEST1.LCA` |
-| `openxc2064` ([rates37/openxc2064](https://github.com/rates37/openxc2064), MIT) | `db348a02` (2026-10-03) | `bitstream/XACT_comparisons/*.BIT` and `hardware/bitstreams/AND_OR.BIT` (generated with XACT), `possible_connections` in `bitstream/generate_bitstream.py` as a cross-check |
+| [shirriff/xc2064](https://github.com/shirriff/xc2064) | `4d35c218` (2021-05-25) | Source of `die.py`: `html/XC2064-def.txt` (name of each of the 11,360 bits), `html/draw.js` (line names and their positions), `html/iob.js` (pad table); until 2026-12-02 also his decoder (`html/*.js`) and `obsolete/test/TEST1.RBT` with `TEST1.LCA` for the cross-checks |
+| [rates37/openxc2064](https://github.com/rates37/openxc2064) (MIT) | `db348a02` (2026-10-03) | Until 2026-12-02 cross-checks: `bitstream/XACT_comparisons/*.BIT` and `hardware/bitstreams/AND_OR.BIT` (generated with XACT), `possible_connections` in `bitstream/generate_bitstream.py` |
 
 XACT serves only as a black box: MAKEBITS (LCA → bitstream), XDELAY as well as XNFMERGE, XNFPREP, XNFMAP and
 MAP2LCA (XNF → unplaced LCA) run without a dongle in a DOSBox outside the repo and provide cross-checks, e.g.
@@ -35,8 +37,8 @@ XACT (.DEV, .DIE, .BSD, .SPD) are not decoded; XACT files are not in the repo.
 
 ## Reconciling the two sources
 
-The check `python3 -m xc2064db` (see [Bitstream tools](bitstream.md#tools)) reconciles the two sources. The provenance of the openxc2064 data
-is not documented there. The comparison shows that it largely builds on Shirriff:
+Until 2026-12-02 the check `python3 -m xc2064db` reconciled the two sources. The provenance of the openxc2064
+data is not documented there. The comparison showed that it largely builds on Shirriff:
 
 | openxc2064 | Result |
 |---|---|
@@ -52,25 +54,25 @@ So far there are no discrepancies between the sources. As for Shirriff's file: i
 
 ## The `xc2064db` package
 
-`xc2064db` (Python package in `arch/xc2064`) reads the sources. It is the common basis for the
+`xc2064db` (Python package in `arch/xc2064`) holds the data. It is the common basis for the
 chipdb generator (names and connections) and the bitstream tools (bit map):
 
 | Module | Contents |
 |---|---|
-| `bitmap` | Type and fields of each bit from `XC2064-def.txt` |
-| `lines` | Line names (`col.B.local.1`, `row.C.long.1` …) and their G coordinates. It reads the edges as text from `draw.js` and computes columns and rows B–H the way `initNames()` does there. A PIP entry such as `170G23` is the crossing of two lines |
+| `die` | The die as data, derived once from Shirriff's files and checked against them bit for bit (all bit names, line coordinates and pads the same, chipdb byte-identical): an origin per CLB and per routing tile, 48 layouts that give the bits of a tile relative to its origin, maps that say which tile uses which layout, the pads, the clock buffer and global bits, the lines |
+| `bitmap` | Type and fields of each bit, from its name in `die.py` |
+| `lines` | Line names (`col.B.local.1`, `row.C.long.1` …) and their G coordinates: columns and rows B–H with the same offsets as `initNames()` in `draw.js`, the edges from a table. A PIP entry such as `170G23` is the crossing of two lines |
 | `switches` | 154 switch matrices (2 per crossing, none at the corners), pins 1–8, connections from the Magic bits |
 | `clbmux` | CLB inputs A–D and K: sources and mux codes, like `generateClbPips()` in `clb.js` |
 | `bitstream` | Read and write `.BIT` and `.RBT` |
-| `iobmux` | IOBs from `iob.js`: sources and codes of the output and T multiplexers, input pips, the four K muxes of the latched inputs (`kmuxes`), the input muxes of the clock buffers (`clkmuxes`, codes from MAKEBITS) |
+| `iobmux` | IOBs as in `iob.js`: sources and codes of the output and T multiplexers, input pips, the four K muxes of the latched inputs (`kmuxes`), the input muxes of the clock buffers (`clkmuxes`, codes from MAKEBITS) |
 | `blocks` | Configuration of the CLBs (LUTs, input selection, FF/latch, clock, set/reset, X/Y), the IOBs (input direct/latched) and the options: bits ↔ fields, XACT's default state |
 | `config` | Text format of the configuration: bits → text (`decode`), text → bits (`encode`) |
 | `netlist` | Netlist from a bitstream (reverse direction for the formal comparison), function generators as `XC2000_LUT3`, `XC2000_LUT4` (BASE F) or `XC2000_FGM` (BASE FGM) |
 | `packages` | Packages PC68, PD48, PC44 and PG68: pin → pad |
 | `graph` | Routing graph: segments from the break points at the matrices and the model of the fifth line, connections from PIP, Magic and mux bits. The generator `nextpnr/xc2064_arch_gen.py` builds the tiles from it, `xc2064unpack` checks the bitstreams against it |
-| `lca` | Read XACT's `TEST1.LCA` and check it against the decoding and the graph; write a configuration as LCA for MAKEBITS (`write`, `tools/xc2064lca`) |
+| `lca` | Read an LCA and check it against a decoded bitstream and the graph (`test/check_xact.py`); write a configuration as LCA for MAKEBITS (`write`, `tools/xc2064lca`) |
 | `xnf` | Flat yosys netlist → XNF netlist for XNFMAP (`write`, `tools/xc2064xnf`), the yosys script for it (`yosys_script`), reading PCF |
-| `shirriff` | Load Shirriff's JavaScript decoder in QuickJS, decode an RBT file with it and compare with our own decoding (`tools/xc2064shirriff`) |
 
 ## What the data tell us about the original
 

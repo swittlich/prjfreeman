@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: ISC
 # Copyright (C) 2026 Sebastian Wittlich
-"""TEST1.LCA (XACT 5.1.0) as a cross-check for TEST1.RBT: per net, XACT lists the pins (Addnet) and all
-programmed elements (NProgram) under its own names, per block (Editblk) Base, Config and the equations
-of the function generators (Equate). From this, three checks:
+"""LCA files of XACT: reading one as a cross-check for a bitstream, and writing a configuration as LCA for
+MAKEBITS (write, tools/xc2064lca). Per net, an LCA lists the pins (Addnet) and all programmed elements
+(NProgram) under XACT's names, per block (Editblk) Base, Config and the equations of the function generators
+(Equate). From this, three checks (test/check_xact.py; until 2026-12-02 also XACT's TEST1.LCA against TEST1.RBT
+in python3 -m xc2064db):
 
-  elements()  every element from XACT must appear in the decoding of TEST1.RBT (names and bit map)
-  nets()      the routing graph must connect the CLB pins of each net and keep different nets separate
-  blocks()    Config and Equate of each block must match the decoding (blocks.py)
+  check_elements()  every element of the LCA must appear in the decoding of the bitstream (names and bit map)
+  check_nets()      the routing graph must connect the CLB pins of each net and keep different nets separate
+  check_blocks()    Config and Equate of each block must match the decoding (blocks.py)
 
 Names in XACT: "BD.8.2.0 BD.8.2.4" is a connection of the switch matrix BD.8.2 (pins from 0, here from 1),
 "col.D.local.3:AD.B" the source of the CLB input AD.B, "col.D.local.4:BC.X" an output pip,
@@ -15,14 +17,19 @@ Names in XACT: "BD.8.2.0 BD.8.2.4" is a connection of the switch matrix BD.8.2 (
 import collections
 import re
 
-from . import sources
 from .graph import conn_on
 
 
-def parse(path=None):
+def read_text(path):
+    """LCA as text with \\n as line ending (XACT and xc2064lca write CRLF)"""
+    with open(path, "rb") as f:
+        return f.read().decode("latin-1").replace("\r\n", "\n")
+
+
+def parse(path):
     """{net: {"pins": [...], "elements": [...]}} in file order"""
     nets = collections.OrderedDict()
-    for line in sources.read_text(path or sources.TEST1_RBT.replace(".RBT", ".LCA")).splitlines():
+    for line in read_text(path).splitlines():
         w = line.split()
         if not w:
             continue
@@ -156,9 +163,9 @@ def check_nets(nets, graph, raw, skip=()):
     return result
 
 
-def parse_blocks(path=None):
+def parse_blocks(path):
     """{block: {"base": ..., "config": {field: value}, "equate": [(F/G, equation)]}} (CLBs and IOBs)"""
-    text = sources.read_text(path or sources.TEST1_RBT.replace(".RBT", ".LCA"))
+    text = read_text(path)
     out = {}
     for name, body in re.findall(r"Editblk (\S+)\n(.*?)Endblk", text, re.S):
         cfg = re.search(r"Config (.*)", body)

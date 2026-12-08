@@ -14,11 +14,8 @@
 #   Bitstream  round trip through the bitstream: nextpnr writes the configuration as text (--vopt out=),
 #          xc2064pack turns it into an RBT file, xc2064unpack and xc2064pack reproduce it bit-exactly,
 #          and the netlist recovered from the bitstream alone (xc2064netlist) is equivalent to the RTL
-#   Shirriff  independent cross-check: Shirriff's decoder (xc2064shirriff, JavaScript in QuickJS) reads the
-#          RBT file itself and decodes CLBs, muxes, IOBs, Pips and switch matrices like the package
-#          (- without the Python package quickjs)
 #   LCA    xc2064lca writes the configuration as an LCA for MAKEBITS whose blocks and nets match the bitstream
-#          (check_xact.py; MAKEBITS itself runs only in DOSBox, outside the test)
+#          (check_xact.py; MAKEBITS itself runs only in DOSBox, its bitstreams are in test/reference)
 #   Fmax   lowest frequency of all clocks after routing; with FMIN=… (MHz) a value below it is an error
 #   Routing  iterations and run time of router2 (information only)
 # In addition, per design one run without PCF in every other package (column PCF: PD48, PC44, PG68) and one run
@@ -114,14 +111,8 @@ make -s -C "$ARCH/yosys"
 mkdir -p "$OUT"
 runs=0
 failed=0
-row() { printf '%-10s %-7s %-8s %-8s %-6s %-6s %-10s %-9s %-6s %-11s %s\n' "$@"; }
-# Shirriff's decoder needs the Python package quickjs; without it the column stays empty (-)
-SHIRRIFF=1
-python3 -c "import quickjs" 2>/dev/null || {
-	SHIRRIFF=0
-	warn "Python package quickjs missing: no cross-check with Shirriff's decoder (pip install quickjs)"
-}
-row Design PCF Seed PnR Net Pips Bitstream Shirriff LCA Fmax Routing
+row() { printf '%-10s %-7s %-8s %-8s %-6s %-6s %-10s %-6s %-11s %s\n' "$@"; }
+row Design PCF Seed PnR Net Pips Bitstream LCA Fmax Routing
 # bitstream <run>: text -> RBT -> (unpack -> pack bit-exact) -> netlist -> comparison with the RTL
 bitstream() {
 	local t="$ARCH/tools"
@@ -141,7 +132,7 @@ pnr_run() {
 	XC2064_EXTRACT="$run.extracted.v" timeout "$TIMEOUT" "$NEXTPNR" --device XC2064 --json "$dir/$name.json" \
 		--write "$run.pnr.json" -l "$run.nextpnr.log" --freq "${FREQ:-5}" --timing-allow-fail \
 		--vopt "out=$run.cfg.txt" --post-route "$HERE/extract_netlist.py" "$@" >"$run.out" 2>&1 || rc=$?
-	local pnr=ok net=- pips=- bit=- shir=- lca=- f=
+	local pnr=ok net=- pips=- bit=- lca=- f=
 	if [[ $rc -eq 124 ]]; then
 		pnr=Timeout
 	elif [[ $rc -ne 0 ]]; then
@@ -164,10 +155,6 @@ pnr_run() {
 		else
 			[[ $s == noclkbuf ]] || bit=FAIL
 		fi
-		if [[ $SHIRRIFF -eq 1 && -f "$run.rbt" ]]; then
-			shir=ok
-			python3 "$ARCH/tools/xc2064shirriff" "$run.rbt" 2>"$run.shirriff.log" || shir=FAIL
-		fi
 		# LCA for MAKEBITS: blocks and nets as in the bitstream
 		if [[ -f "$run.rbt" ]]; then
 			lca=ok
@@ -177,7 +164,7 @@ pnr_run() {
 		fi
 	fi
 	local bad=0
-	[[ $pnr == ok && $net == ok && $pips == ok && $bit == ok && $shir != FAIL && $lca != FAIL ]] || bad=1
+	[[ $pnr == ok && $net == ok && $pips == ok && $bit == ok && $lca != FAIL ]] || bad=1
 	if [[ -n "${FMIN:-}" && -n "$f" ]] && awk -v f="$f" -v m="$FMIN" 'BEGIN { exit !(f < m) }'; then
 		f="$f<$FMIN"
 		bad=1
@@ -186,7 +173,7 @@ pnr_run() {
 	local it t
 	it="$(grep -o 'iter=[0-9]*' "$run.nextpnr.log" 2>/dev/null | tail -1 | cut -d= -f2 || true)"
 	t="$(grep -o 'Router2 time [0-9.]*' "$run.nextpnr.log" 2>/dev/null | awk '{ printf "%.0f", $3 }' || true)"
-	row "$name" "$m" "$s" "$pnr" "$net" "$pips" "$bit" "$shir" "$lca" "${f:+$f MHz}" "${it:+$it it. ${t:-?} s}"
+	row "$name" "$m" "$s" "$pnr" "$net" "$pips" "$bit" "$lca" "${f:+$f MHz}" "${it:+$it it. ${t:-?} s}"
 	echo "$bad" >"$run.bad"
 }
 

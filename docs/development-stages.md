@@ -103,7 +103,7 @@ XC2064-PD48 (success: D/P pin high); that is why the PD48 package exists alongsi
     MAKEBITS (see [Clock buffer inputs](xact.md#clock-buffer-inputs-makebits)); `xc2064pack --compare` compares
     bit-exactly for this purpose
 14. done: first bitstreams on a real XC2064-70 (PC68) on the
-    [Mega shield](../hardware/mega-shield/mega-shield.md). The Mega loads them in slave serial mode
+    [Mega shield](../hardware/mega-shield/Readme.md). The Mega loads them in slave serial mode
     ([`load_bitstream.py`](../hardware/mega-shield/firmware/load_bitstream.py)); DONE goes high after exactly
     12048 clocks (length count 12045 + 3). [`test_examples.py`](../hardware/mega-shield/firmware/test_examples.py)
     then clocks the chip from the Mega and reads its pins: `examples/blinky.v` (16-bit counter) and
@@ -112,6 +112,13 @@ XC2064-PD48 (success: D/P pin high); that is why the PD48 package exists alongsi
     model. Besides LUTs, CLB flip-flops and routing, this confirms on the chip the clock buffer input
     `mux CLK.AA.I P9` (GCLK from the pad), the K mux code `mux P9.K GCLK` and the latched IOB input
     (`iob P8 I:Q`)
+15. done: the chip data as Python instead of Shirriff's files (`xc2064db/die.py`: origins per CLB and per
+    routing tile, 48 layouts, maps of the die, pads, lines). Checked bit for bit against his files, the chipdb
+    from it is byte-identical. The submodules `external/shirriff-xc2064` and `external/openxc2064` are gone, and
+    with them the cross-check with Shirriff's decoder and the XACT bitstreams of openxc2064. In their place,
+    MAKEBITS bitstreams for 21 cases in `test/reference` (see
+    [MAKEBITS references](testing.md#makebits-references-testreference)) show on every test run that
+    `xc2064pack` encodes exactly like XACT
 
 After every stage, `test/run.sh` must pass for all examples (Net, Pips and, since stage 5, Bitstream). The
 GUI keeps CLB and IOBs in datasheet style; only the channels follow the line layout from Shirriff.
