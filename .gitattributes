@@ -1,0 +1,12 @@
+# Scripts and tools run in a Linux container: LF everywhere, also with core.autocrlf=true on Windows
+* text=auto eol=lf
+# LCA files are DOS files for XACT (MAKEBITS); in the repository they are stored with LF
+*.lca text eol=crlf
+*.LCA text eol=crlf
+# binary files
+*.png binary
+*.jpg binary
+*.gif binary
+*.so binary
+*.bit binary
+*.BIT binary
