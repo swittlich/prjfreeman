@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: ISC
+# Copyright (C) 2026 Sebastian Wittlich
+# Pin assignment for vga_xor.v on the Mega shield: set_io <port> <PLCC68 pin>
+# P9 (GCLK) gets the clock from Mega D12. The outputs sit on the LED pads, so LEDs D1..D5 show them
+# through the 74HCT541 (U4) and the Mega reads them on its pins.
+set_io clk     P9
+set_io hsync_n P51
+set_io vsync_n P53
+set_io r       P54
+set_io g       P55
+set_io b       P56
