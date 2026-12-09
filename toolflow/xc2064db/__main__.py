@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: ISC
 # Copyright (C) 2026 Sebastian Wittlich
-"""Coverage report and consistency checks of the chip data:  python3 -m xc2064db [bitstream ...]  (in arch/xc2064)
+"""Coverage report and consistency checks of the chip data:  python3 -m xc2064db [bitstream ...]  (in toolflow/)
 
 Exits with an error if a check fails. Coverage: which bits the package decodes (since the codes of the clock
 buffer inputs became known, all used ones). Bitstreams from XACT as arguments (test/bitstreams.sh passes the

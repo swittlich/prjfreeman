@@ -34,14 +34,14 @@ XACT, all with an open-source flow.
 
 ## Quick start
 
-This repo lives as `arch/xc2064` in the repo that builds yosys and nextpnr (`scripts/build-nextpnr.sh`); the
-commands run from that repo's root:
+The repo builds yosys, nextpnr with the xc2064 uarch and the yosys plugin itself, under Linux (requirements and
+the layout of the repo in [Getting started](docs/getting-started.md)):
 
 ```bash
-git clone https://github.com/swittlich/prjfreeman arch/xc2064
-scripts/build-nextpnr.sh debug     # nextpnr with the xc2064 uarch
-arch/xc2064/flow.sh --gui          # synthesize examples/blinky.v, then Pack, Place, Route in the GUI
-arch/xc2064/test/run.sh            # regression test over all examples
+git clone https://github.com/swittlich/prjfreeman && cd prjfreeman
+make               # yosys and nextpnr at pinned commits, the xc2064 uarch and the yosys plugin, under build/
+./flow.sh --gui    # synthesize examples/blinky.v, then Pack, Place, Route in the GUI
+make test          # regression test over all examples and the bitstream tests
 ```
 
 ## Documentation
@@ -77,7 +77,7 @@ bitstream, generates the clock and measures the supply current. The loader and t
 Contributions are welcome: bug reports, questions, improvements to the model, the tools or the documentation,
 and above all anyone who can try bitstreams on their own XC2064. Please open an issue or a pull request on
 [GitHub](https://github.com/swittlich/prjfreeman). Before submitting changes to the model or the tools, run
-`arch/xc2064/test/run.sh` (every run must pass) and, for the bitstream tools, `arch/xc2064/test/bitstreams.sh`.
+`test/run.sh` (every run must pass) and, for the bitstream tools, `test/bitstreams.sh`.
 Contributions are accepted under the same license as the project (ISC, see [License](#license)).
 
 ## Acknowledgements

@@ -1,4 +1,8 @@
 __pycache__/
-*/.cache/**
+.cache/
+# everything the build writes: upstream checkouts, yosys and nextpnr builds, install, yosys plugin, flows
+/build/
+# plugin built by hand with make -C toolflow/yosys
+toolflow/yosys/build*/
 # clangd databases, written by the builds of yosys and nextpnr (paths only valid in the build container)
 compile_commands.json

@@ -43,14 +43,14 @@ in `bcd7seg.v` this resulted, with the new codes, in a net with two drivers. The
 (ACLK → long.2); XACT accordingly names them `col.D.long.2:CLK.II.O`. None of this has been checked on a
 chip (none is available); the codes reflect XACT's own model.
 
-**Cross-check with MAKEBITS:** `tools/xc2064lca` writes a configuration from nextpnr as an LCA file (nets
+**Cross-check with MAKEBITS:** `toolflow/tools/xc2064lca` writes a configuration from nextpnr as an LCA file (nets
 from the connectivity of the pips, separated at the clock buffers, with the G positions of each element;
 per block Base, Config and Equate; pads with XACT's names `PADn`). MAKEBITS turns it into a bitstream that
 must match the one from `xc2064pack` bit-exactly:
 
 ```bash
-python3 arch/xc2064/tools/xc2064lca design.cfg.txt -o DESIGN.LCA   # then in DOSBox: MAKEBITS -B DESIGN < NUL
-python3 arch/xc2064/tools/xc2064pack design.cfg.txt -o design.rbt --compare DESIGN.RBT
+python3 toolflow/tools/xc2064lca design.cfg.txt -o DESIGN.LCA   # then in DOSBox: MAKEBITS -B DESIGN < NUL
+python3 toolflow/tools/xc2064pack design.cfg.txt -o design.rbt --compare DESIGN.RBT
 ```
 
 Since 2026-12-02 MAKEBITS's bitstreams for 21 cases are stored in `test/reference`, and `test/bitstreams.sh`
@@ -68,18 +68,18 @@ buffer. The first comparison had differed only in the buffers: `xc2064pack` left
 which a driven net ends in the default setting, which can point into the net; MAKEBITS points them away
 from the driver. `xc2064db.graph.bidi_directions` now does the same.
 
-## XNF for XACT (`tools/xc2064xnf`)
+## XNF for XACT (`toolflow/tools/xc2064xnf`)
 
-`tools/xc2064xnf` translates a Verilog design into an XNF netlist of the kind that schematic and
+`toolflow/tools/xc2064xnf` translates a Verilog design into an XNF netlist of the kind that schematic and
 synthesis tools wrote for XACT at the time. For this, yosys synthesizes only down to simple gates and FFs
 or latches (`xc2064db.xnf.yosys_script`, storage elements as with `synth_xc2064`); the mapping onto CLBs and
 IOBs is done by XNFMAP. This allows the mapping of `synth_xc2064` and nextpnr to be compared with Xilinx's.
 Only symbols from `XACT\DATA\XLXLGL2K.XNF`, the list of permitted XC2000 symbols, occur (table in
-`xc2064db/xnf.py`).
+`toolflow/xc2064db/xnf.py`).
 
 ```bash
-python3 arch/xc2064/tools/xc2064xnf arch/xc2064/examples/blinky.v -o BLINKY.XNF   # pins from blinky.pcf
-python3 arch/xc2064/tools/xc2064xnf design.v --lut -o DESIGNL.XNF   # logic already as LUTs (EQN symbols)
+python3 toolflow/tools/xc2064xnf examples/blinky.v -o BLINKY.XNF   # pins from blinky.pcf
+python3 toolflow/tools/xc2064xnf design.v --lut -o DESIGNL.XNF   # logic already as LUTs (EQN symbols)
 # in DOSBox, all without a dongle:
 #   XNFMERGE BLINKY.XNF BLINKY.XFF; XNFPREP BLINKY.XFF BLINKY.XTF; XNFMAP BLINKY.XTF BLINKY.MAP; MAP2LCA BLINKY.MAP BLINKY.LCA
 ```

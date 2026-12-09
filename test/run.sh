@@ -27,14 +27,14 @@
 # FREQ=5, FMIN=…, TIMEOUT=300, YOSYS=…, NEXTPNR=…, TEST_JOBS (parallel runs, default JOBS, at most 10)
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ARCH="$(dirname "$HERE")"
-source "$ARCH/../../scripts/lib.sh"
+source "$ARCH/scripts/lib.sh"
 
 YOSYS="${YOSYS:-yosys}"
 NEXTPNR="${NEXTPNR:-nextpnr-himbaechel}"
 SEEDS="${SEEDS-1 2 3 4 5 6}"
 PACKAGES="${PACKAGES-PD48 PC44 PG68}"
 TIMEOUT="${TIMEOUT:-300}"
-OUT="$FAT_BUILD/flows/xc2064/test"
+OUT="$FLOWS_DIR/test"
 designs=("$@")
 [[ ${#designs[@]} -eq 0 ]] && designs=("$ARCH"/examples/*.v)
 
@@ -56,7 +56,7 @@ gold_json() {
 gate_json() {
 	"$YOSYS" -q -l "${2%.json}.log" -p "
 		$1
-		read_verilog $ARCH/yosys/cells_sim.v $HERE/pnr_cells.v
+		read_verilog $TOOLFLOW/yosys/cells_sim.v $HERE/pnr_cells.v
 		hierarchy -auto-top
 		proc
 		flatten
@@ -107,7 +107,7 @@ fmax() {
 		END { for (c in last) if (m == "" || last[c] + 0 < m + 0) m = last[c]; print m }' "$1"
 }
 
-make -s -C "$ARCH/yosys"
+build_plugin
 mkdir -p "$OUT"
 runs=0
 failed=0
@@ -115,7 +115,7 @@ row() { printf '%-10s %-7s %-8s %-8s %-6s %-6s %-10s %-6s %-11s %s\n' "$@"; }
 row Design PCF Seed PnR Net Pips Bitstream LCA Fmax Routing
 # bitstream <run>: text -> RBT -> (unpack -> pack bit-exact) -> netlist -> comparison with the RTL
 bitstream() {
-	local t="$ARCH/tools"
+	local t="$TOOLFLOW/tools"
 	python3 "$t/xc2064pack" "$1.cfg.txt" -o "$1.rbt" 2>"$1.bitstream.log" &&
 		python3 "$t/xc2064unpack" "$1.rbt" -o "$1.unpacked.txt" 2>>"$1.bitstream.log" &&
 		python3 "$t/xc2064pack" "$1.unpacked.txt" -o "$1.rt.rbt" --compare "$1.rbt" 2>>"$1.bitstream.log" &&
@@ -158,7 +158,7 @@ pnr_run() {
 		# LCA for MAKEBITS: blocks and nets as in the bitstream
 		if [[ -f "$run.rbt" ]]; then
 			lca=ok
-			{ python3 "$ARCH/tools/xc2064lca" "$run.cfg.txt" -o "$run.lca" &&
+			{ python3 "$TOOLFLOW/tools/xc2064lca" "$run.cfg.txt" -o "$run.lca" &&
 				python3 "$HERE/check_xact.py" lca "$run.lca" "$run.cfg.txt" "$run.rbt"; } >"$run.lca.log" 2>&1 ||
 				lca=FAIL
 		fi
@@ -192,7 +192,7 @@ for d in "${designs[@]}"; do
 	name="$(basename "${d%.v}")"
 	dir="$OUT/$name"
 	mkdir -p "$dir"
-	if ! "$YOSYS" -q -l "$dir/yosys.log" -m "$ARCH/yosys/build/xc2064.so" -p "synth_xc2064 -json $dir/$name.json" \
+	if ! "$YOSYS" -q -l "$dir/yosys.log" -m "$PLUGIN" -p "synth_xc2064 -json $dir/$name.json" \
 		"$d" >/dev/null 2>&1; then
 		row "$name" - - "synthesis failed ($dir/yosys.log)"
 		runs=$((runs + 1))
@@ -297,7 +297,7 @@ xnf_run() {
 		[[ $v == LUT ]] && flags=(--lut)
 		[[ $v == iobff ]] && flags=(--iobff)
 		f="$dir/xnf-$v"
-		if YOSYS="$YOSYS" python3 "$ARCH/tools/xc2064xnf" "$d" -o "$f.xnf" "${flags[@]}" >"$f.log" 2>&1 &&
+		if YOSYS="$YOSYS" python3 "$TOOLFLOW/tools/xc2064xnf" "$d" -o "$f.xnf" "${flags[@]}" >"$f.log" 2>&1 &&
 			python3 "$HERE/check_xact.py" xnf "$f.xnf" "$dir/yosys.log" "${flags[@]}" "${pcf[@]}" >>"$f.log" 2>&1; then
 			res+=(ok)
 		else

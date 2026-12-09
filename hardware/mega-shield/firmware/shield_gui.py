@@ -556,7 +556,7 @@ class MainWindow(QMainWindow):
         if not path:
             return ''
         try:
-            return str(Path(path).relative_to(dp.REPO.parents[1]))
+            return str(Path(path).relative_to(dp.REPO))
         except ValueError:
             return str(path)
 
@@ -568,7 +568,7 @@ class MainWindow(QMainWindow):
         if path:
             return str(Path(path).parent)
         last = self.settings.value('dir')
-        return last if last and Path(last).is_dir() else str(dp.FAT_BUILD if dp.FAT_BUILD.is_dir() else dp.REPO)
+        return last if last and Path(last).is_dir() else str(dp.FLOWS if dp.FLOWS.is_dir() else dp.REPO)
 
     def browse_bitstream(self):
         path, _ = QFileDialog.getOpenFileName(self, 'Bitstream', self.start_dir(self.bitstream),

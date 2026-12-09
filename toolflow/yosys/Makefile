@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: ISC
 # Copyright (C) 2026 Sebastian Wittlich
-# Builds the Yosys plugin of the xc2064 architecture.
-#   make                                  -> build/xc2064.so against the yosys-config in PATH (build/install)
+# Builds the Yosys plugin of the xc2064 architecture. Usually called by the top-level Makefile (make plugin)
+# and by flow.sh/test/run.sh (scripts/lib.sh), with BUILD=<build dir>/yosys-plugin.
+#   make                                  -> build/xc2064.so against the yosys-config in PATH
 #   make YOSYS_CONFIG=<yosys-build>/yosys-config BUILD=build-debug
 #                                         -> against a specific yosys build (e.g. for debugging)
 # The plugin must be built with the same yosys that loads it.

@@ -20,7 +20,7 @@
 
 ## Origin of the data
 
-The chip data are kept as Python in `xc2064db/die.py` (see [below](#the-xc2064db-package)); the repo needs no
+The chip data are kept as Python in `toolflow/xc2064db/die.py` (see [below](#the-xc2064db-package)); the repo needs no
 other repository. Until 2026-12-02 both repositories below were submodules in `external/`: Shirriff's files were
 read at build time, and both served as cross-checks. Before they were removed, `die.py` was checked against them
 bit for bit, and the XACT bitstreams were replaced by our own [MAKEBITS references](testing.md#makebits-references-testreference).
@@ -54,7 +54,7 @@ So far there are no discrepancies between the sources. As for Shirriff's file: i
 
 ## The `xc2064db` package
 
-`xc2064db` (Python package in `arch/xc2064`) holds the data. It is the common basis for the
+`xc2064db` (Python package in `toolflow/`) holds the data. It is the common basis for the
 chipdb generator (names and connections) and the bitstream tools (bit map):
 
 | Module | Contents |
@@ -70,9 +70,9 @@ chipdb generator (names and connections) and the bitstream tools (bit map):
 | `config` | Text format of the configuration: bits → text (`decode`), text → bits (`encode`) |
 | `netlist` | Netlist from a bitstream (reverse direction for the formal comparison), function generators as `XC2000_LUT3`, `XC2000_LUT4` (BASE F) or `XC2000_FGM` (BASE FGM) |
 | `packages` | Packages PC68, PD48, PC44 and PG68: pin → pad |
-| `graph` | Routing graph: segments from the break points at the matrices and the model of the fifth line, connections from PIP, Magic and mux bits. The generator `nextpnr/xc2064_arch_gen.py` builds the tiles from it, `xc2064unpack` checks the bitstreams against it |
-| `lca` | Read an LCA and check it against a decoded bitstream and the graph (`test/check_xact.py`); write a configuration as LCA for MAKEBITS (`write`, `tools/xc2064lca`) |
-| `xnf` | Flat yosys netlist → XNF netlist for XNFMAP (`write`, `tools/xc2064xnf`), the yosys script for it (`yosys_script`), reading PCF |
+| `graph` | Routing graph: segments from the break points at the matrices and the model of the fifth line, connections from PIP, Magic and mux bits. The generator `toolflow/nextpnr/xc2064_arch_gen.py` builds the tiles from it, `xc2064unpack` checks the bitstreams against it |
+| `lca` | Read an LCA and check it against a decoded bitstream and the graph (`test/check_xact.py`); write a configuration as LCA for MAKEBITS (`write`, `toolflow/tools/xc2064lca`) |
+| `xnf` | Flat yosys netlist → XNF netlist for XNFMAP (`write`, `toolflow/tools/xc2064xnf`), the yosys script for it (`yosys_script`), reading PCF |
 
 ## What the data tell us about the original
 

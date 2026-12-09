@@ -1,11 +1,11 @@
 # Synthesis (yosys plugin)
 
-`yosys/synth_xc2064.cc` is built as a yosys plugin (`make -C arch/xc2064/yosys`, result
-`yosys/build/xc2064.so`). Its script `synth_xc2064` produces exactly the primitives that the
+`toolflow/yosys/synth_xc2064.cc` is built as a yosys plugin (`make plugin`, result
+`build/yosys-plugin/xc2064.so`; `flow.sh` and the tests build it themselves if needed). Its script `synth_xc2064` produces exactly the primitives that the
 [nextpnr uarch](nextpnr.md#primitives) expects:
 
 ```bash
-yosys -m arch/xc2064/yosys/build/xc2064.so -p "synth_xc2064 -json out.json" design.v
+yosys -m build/yosys-plugin/xc2064.so -p "synth_xc2064 -json out.json" design.v
 ```
 
 Special features compared to a generic LUT flow:

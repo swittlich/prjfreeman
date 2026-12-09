@@ -14,8 +14,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]                                  # arch/xc2064
-FAT_BUILD = REPO.parents[1] / 'build' / 'flows' / 'xc2064'
+REPO = HERE.parents[2]                                  # root of the repo
+FLOWS = REPO / 'build' / 'flows'                        # results of flow.sh
 PINS_H = HERE / 'preflight' / 'pins.h'
 
 
@@ -161,7 +161,7 @@ def find_direction_source(bitstream, pcf):
     candidates = [here / f'{s}.json' for s in names] if here else []
     if pcf:
         candidates.append(Path(pcf).with_suffix('.v'))
-    candidates += [FAT_BUILD / f'{s}.json' for s in names]
+    candidates += [FLOWS / f'{s}.json' for s in names]
     candidates += [d / f'{s}.v' for s in names for d in (search_dirs(bitstream) if bitstream else [])]
     return next((c for c in candidates if c.is_file()), None)
 

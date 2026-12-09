@@ -12,12 +12,12 @@
 #   - xc2064unpack per bitstream: every programmed bit and every mux code is in the bit map
 #   - round trip: xc2064pack turns the text back into a bitstream that is bit-identical to the original
 # Without arguments the bitstreams are the references; afterwards the text files are in
-# build/flows/xc2064/test/bitstreams/.
+# build/flows/test/bitstreams/.
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ARCH="$(dirname "$HERE")"
-source "$ARCH/../../scripts/lib.sh"
+source "$ARCH/scripts/lib.sh"
 
-OUT="$FAT_BUILD/flows/xc2064/test/bitstreams"
+OUT="$FLOWS_DIR/test/bitstreams"
 REF="$HERE/reference"
 files=("$@")
 refs=()
@@ -30,7 +30,7 @@ mkdir -p "$OUT/reference"
 failed=0
 
 log "Chip data and buffer directions (python3 -m xc2064db)"
-if ! (cd "$ARCH" && python3 -m xc2064db "${files[@]}" >"$OUT/xc2064db.log" 2>&1); then
+if ! (cd "$TOOLFLOW" && python3 -m xc2064db "${files[@]}" >"$OUT/xc2064db.log" 2>&1); then
 	cat "$OUT/xc2064db.log"
 	failed=$((failed + 1))
 else
@@ -43,10 +43,10 @@ if [[ ${#refs[@]} -gt 0 ]]; then
 		c="$(basename "${cfg%.cfg.txt}")"
 		lca=different
 		# xc2064lca writes CRLF (DOS), git may store LF: compare without CR
-		python3 "$ARCH/tools/xc2064lca" "$cfg" -o "$OUT/reference/$c.lca" 2>"$OUT/reference/$c.log" &&
+		python3 "$TOOLFLOW/tools/xc2064lca" "$cfg" -o "$OUT/reference/$c.lca" 2>"$OUT/reference/$c.log" &&
 			cmp -s <(tr -d '\r' <"$OUT/reference/$c.lca") <(tr -d '\r' <"$REF/$c.lca") && lca=same
 		rc=0
-		python3 "$ARCH/tools/xc2064pack" "$cfg" -o "$OUT/reference/$c.rbt" --compare "$REF/$c.rbt" \
+		python3 "$TOOLFLOW/tools/xc2064pack" "$cfg" -o "$OUT/reference/$c.rbt" --compare "$REF/$c.rbt" \
 			2>>"$OUT/reference/$c.log" || rc=$?
 		printf '  %-16s LCA %-9s xc2064pack vs. MAKEBITS: %s\n' "$c" "$lca" \
 			"$(grep -m1 'comparison with' "$OUT/reference/$c.log" | sed 's/^.*: //')"
@@ -61,7 +61,7 @@ log "xc2064unpack"
 for f in "${files[@]}"; do
 	name="$(basename "$f")"
 	rc=0
-	python3 "$ARCH/tools/xc2064unpack" "$f" -o "$OUT/${name%.*}.txt" 2>"$OUT/${name%.*}.log" || rc=$?
+	python3 "$TOOLFLOW/tools/xc2064unpack" "$f" -o "$OUT/${name%.*}.txt" 2>"$OUT/${name%.*}.log" || rc=$?
 	printf '  %-20s %s\n' "$name" "$(grep -m1 '^xc2064unpack: .*problems' "$OUT/${name%.*}.log" | sed 's/^xc2064unpack: [^:]*: //')"
 	if [[ $rc -ne 0 ]]; then
 		grep -v ' problems$' "$OUT/${name%.*}.log" | head -5 | sed 's/^/    /'
@@ -70,7 +70,7 @@ for f in "${files[@]}"; do
 	fi
 	# Round trip: text -> RBT, bit-identical to the original?
 	rc=0
-	python3 "$ARCH/tools/xc2064pack" "$OUT/${name%.*}.txt" -o "$OUT/${name%.*}.rt.rbt" --compare "$f" \
+	python3 "$TOOLFLOW/tools/xc2064pack" "$OUT/${name%.*}.txt" -o "$OUT/${name%.*}.rt.rbt" --compare "$f" \
 		2>>"$OUT/${name%.*}.log" || rc=$?
 	printf '  %-20s round trip with xc2064pack: %s\n' "" "$(grep -m1 'comparison with' "$OUT/${name%.*}.log" | sed 's/^.*: //')"
 	if [[ $rc -ne 0 ]]; then

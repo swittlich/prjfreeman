@@ -1,17 +1,15 @@
 """Load an example onto the XC2064 and check it through the Mega.
 
-  blinky          examples/blinky.v of the arch: the Mega clocks P9 and reads leds = ctr[15:8]
+  blinky          examples/blinky.v of the repo: the Mega clocks P9 and reads leds = ctr[15:8]
   button_counter  ../examples/button_counter.v: the Mega presses "the button" on P8 and reads
                   the counter on the LEDs D1..D8; afterwards SW1 is passed on to P8
 
 usage: python test_examples.py blinky blinky.rbt [--port COM15]
        python test_examples.py button_counter button_counter.rbt [--port COM15]
 
-The bitstreams come from the flow (in the dev container, from the fat root):
-  arch/xc2064/flow.sh arch/xc2064/hardware/mega-shield/examples/button_counter.v \
-      --vopt out=build/flows/xc2064/button_counter.cfg.txt
-  python3 arch/xc2064/tools/xc2064pack build/flows/xc2064/button_counter.cfg.txt \
-      -o build/flows/xc2064/button_counter.rbt
+The bitstreams come from the flow (in the dev container, from the root of the repo):
+  ./flow.sh hardware/mega-shield/examples/button_counter.v --vopt out=build/flows/button_counter.cfg.txt
+  python3 toolflow/tools/xc2064pack build/flows/button_counter.cfg.txt -o build/flows/button_counter.rbt
 """
 import argparse
 import sys

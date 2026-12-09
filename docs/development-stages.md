@@ -24,7 +24,7 @@ GateMate, in two steps (implemented in stage 5, see [Bitstream](bitstream.md)):
 
 1. nextpnr writes a readable text file with `--vopt out=<file>`: the used pips and the
    configuration of each Bel (LUT contents, muxes, IOB mode) with Shirriff's or XACT's names.
-2. A dedicated tool in `arch/xc2064` (`xc2064pack`, Python) turns it into the RBT or BIT file,
+2. A dedicated tool in `toolflow/tools` (`xc2064pack`, Python) turns it into the RBT or BIT file,
    `xc2064unpack` does the reverse. The table pip or Bel option → bit (pattern) belongs in the pack tool,
    not in nextpnr.
 
@@ -112,7 +112,7 @@ XC2064-PD48 (success: D/P pin high); that is why the PD48 package exists alongsi
     model. Besides LUTs, CLB flip-flops and routing, this confirms on the chip the clock buffer input
     `mux CLK.AA.I P9` (GCLK from the pad), the K mux code `mux P9.K GCLK` and the latched IOB input
     (`iob P8 I:Q`)
-15. done: the chip data as Python instead of Shirriff's files (`xc2064db/die.py`: origins per CLB and per
+15. done: the chip data as Python instead of Shirriff's files (`toolflow/xc2064db/die.py`: origins per CLB and per
     routing tile, 48 layouts, maps of the die, pads, lines). Checked bit for bit against his files, the chipdb
     from it is byte-identical. The submodules `external/shirriff-xc2064` and `external/openxc2064` are gone, and
     with them the cross-check with Shirriff's decoder and the XACT bitstreams of openxc2064. In their place,

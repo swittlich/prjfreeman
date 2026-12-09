@@ -44,7 +44,7 @@ if [[ $mode == cfg ]]; then
 			tail -20 "$tmp/$c.log"
 			die "$c: flow.sh failed"
 		fi
-		python3 "$ROOT/tools/xc2064lca" "$REF/$c.cfg.txt" -o "$REF/$c.lca" 2>&1 | sed "s/^/$c: /"
+		python3 "$ROOT/toolflow/tools/xc2064lca" "$REF/$c.cfg.txt" -o "$REF/$c.lca" 2>&1 | sed "s/^/$c: /"
 	done
 	echo "reference.sh: ${#cases[@]} configurations and LCAs in $REF; next: test/reference.sh makebits"
 	exit 0

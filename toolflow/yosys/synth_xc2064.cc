@@ -17,7 +17,7 @@
  * In addition the passes xc2064_fgm (merge LUTs in front of an FF into the FGM mux mode), xc2064_iobff (move an FF
  * behind an input into the IOB) and xc2064_ffbuf (give every FF its own driving LUT).
  *
- *   yosys -m arch/xc2064/yosys/build/xc2064.so -p "synth_xc2064 -json out.json" design.v
+ *   yosys -m build/yosys-plugin/xc2064.so -p "synth_xc2064 -json out.json" design.v
  */
 
 #include "kernel/yosys.h"

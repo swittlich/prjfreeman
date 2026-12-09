@@ -20,7 +20,7 @@ import re
 import sys
 import types
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "toolflow"))
 from xc2064db import bitstream, config, graph, lca, xnf  # noqa: E402
 from xc2064db.iobmux import pads  # noqa: E402
 

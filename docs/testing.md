@@ -15,9 +15,9 @@ pad), and none for `noclkbuf`. Lines
 `// expected: <cell type> <count>` in the design already check the synthesis (`shiftreg.v` requires 8
 `XC2000_FGM`; if the pass drops out, the test fails). The runs execute in parallel, at most
 `TEST_JOBS` at a time (default `JOBS`, never more than 10); the rows still appear in a fixed
-order. After the runs, `tools/xc2064xnf` writes the XNF netlist for XACT for each design in three versions
+order. After the runs, `toolflow/tools/xc2064xnf` writes the XNF netlist for XACT for each design in three versions
 (from gates, with `--lut`, with `--iobff`, table *XNF*), and `test/check_xact.py` checks each one: structure,
-only symbols from `xc2064db/xnf.py` with their pins, each net with exactly one driver, pads only on buffers,
+only symbols from `toolflow/xc2064db/xnf.py` with their pins, each net with exactly one driver, pads only on buffers,
 at most one GCLK and one ACLK, as many storage elements and pads as with `synth_xc2064` (with `--iobff`
 also the same number of `INFF`) and a `LOC` for each pin of the PCF. XNFMAP itself only runs in DOSBox (see
 [XNF for XACT](xact.md#xnf-for-xact-toolsxc2064xnf)). The columns of the runs:
@@ -28,7 +28,7 @@ also the same number of `INFF`) and a `LOC` for each pin of the PCF. XNFMAP itse
 | Net | The netlist after routing (`*.pnr.json`, i.e. after `pack()` with input swapping, INIT permutation and constants) is formally equivalent to the RTL |
 | Pips | `test/extract_netlist.py` recovers the netlist solely from the occupied Bels and the used pips, i.e. from what a bitstream records. Every input must be connected to the driver that nextpnr's netlist intends, none may have two, and no used pip may be orphaned. The netlist recovered this way must also be equivalent to the RTL. This also covers placement and routing |
 | Bitstream | Round trip through the real bitstream: nextpnr writes the configuration as text (`--vopt out=`), `xc2064pack` turns it into an RBT file, `xc2064unpack` and `xc2064pack` once more reproduce it bit-exactly, and `xc2064netlist` recovers a netlist solely from the RBT file (names of ports and registers from the text file), which must be formally equivalent to the RTL. A corrupted LUT bit is caught this way |
-| LCA | `tools/xc2064lca` writes the configuration as LCA for MAKEBITS, and `test/check_xact.py` checks it against the RBT file: exactly one block for each used CLB and each IOB, Base, Config and Equate as decoded, and the pins of each net are connected in the routing graph via the programmed bits, different nets separated (separated at the clock buffers as in the LCA). MAKEBITS itself only runs in DOSBox outside the test; its bitstreams for 21 cases are the [MAKEBITS references](#makebits-references-testreference) |
+| LCA | `toolflow/tools/xc2064lca` writes the configuration as LCA for MAKEBITS, and `test/check_xact.py` checks it against the RBT file: exactly one block for each used CLB and each IOB, Base, Config and Equate as decoded, and the pins of each net are connected in the routing graph via the programmed bits, different nets separated (separated at the clock buffers as in the LCA). MAKEBITS itself only runs in DOSBox outside the test; its bitstreams for 21 cases are the [MAKEBITS references](#makebits-references-testreference) |
 | Fmax | Lowest frequency of all clocks. With `FMIN=…` (MHz), a value below it is an error |
 | Routing | Iterations and runtime of router2, for information only |
 
@@ -38,7 +38,7 @@ The comparison runs in yosys. It reads the RTL with `proc -norom` so that large 
 (7-segment decoder) stay logic, because `equiv` cannot handle a ROM. `equiv_make` pairs the
 signals with the same name (ports and registers),
 `clk2fflogic` models the clocks with their edge (so `CLKINV` counts too), and `equiv_induct`
-proves equality for all input sequences. The models are `yosys/cells_sim.v` and, for the
+proves equality for all input sequences. The models are `toolflow/yosys/cells_sim.v` and, for the
 constant cells that nextpnr created up to [stage 3](development-stages.md#stages), `test/pnr_cells.v` (since stage 4 constants are
 ordinary LUTs). A changed INIT bit, swapped
 LUT inputs, an inverted `CLKINV`, an FF instead of a latch, a dropped pip or a LUT input on
@@ -67,7 +67,7 @@ caught.
 
 Environment variables: `SEEDS="1 2 3"` (in addition to the default seed; empty: only the default seed),
 `FREQ`, `FMIN`, `TIMEOUT`, `YOSYS`, `NEXTPNR`. Logs, netlists and the equivalence logs of each run are in
-`build/flows/xc2064/test/<design>/`. The script exits with an error if a run fails.
+`build/flows/test/<design>/`. The script exits with an error if a run fails.
 
 ## Bitstream tools (`test/bitstreams.sh`)
 
@@ -75,7 +75,7 @@ Environment variables: `SEEDS="1 2 3"` (in addition to the default seed; empty: 
 which also checks the direction of the repowering buffers in the bitstreams), then the MAKEBITS references
 (below), then for every bitstream (by default the 21 references) `xc2064unpack` and the round trip through
 `xc2064pack`, which must reproduce the original bit-exactly. The text files end up in
-`build/flows/xc2064/test/bitstreams/`. See [Data sources](data-sources.md) and [Bitstream](bitstream.md).
+`build/flows/test/bitstreams/`. See [Data sources](data-sources.md) and [Bitstream](bitstream.md).
 
 ### MAKEBITS references (`test/reference`)
 
@@ -87,9 +87,9 @@ LCA `xc2064lca` made from it (`<case>.lca`) and the bitstream that Xilinx's MAKE
 the check does not depend on the nextpnr version. To renew them (after changes to nextpnr or new cases):
 
 ```bash
-arch/xc2064/test/reference.sh cfg        # with yosys and nextpnr: <case>.cfg.txt and <case>.lca
+test/reference.sh cfg     # with yosys and nextpnr: <case>.cfg.txt and <case>.lca
 docker run --rm -v "$PWD:/repo" -w /repo xc2064-linux-docker-image:0.2 bash test/reference.sh makebits
-                                         # from the repo root, image with XACT in DOSBox: <case>.rbt
+                          # from the repo root, image with XACT in DOSBox: <case>.rbt
 ```
 
 The image only runs XACT; neither XACT nor its files are in the repo, only the bitstreams it made from our

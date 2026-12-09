@@ -1,7 +1,7 @@
 # Bitstream
 
-From a routed design, nextpnr writes the configuration as text (`--vopt out=`), and `tools/xc2064pack`
-turns it into a bitstream in XACT's RBT or BIT format. The reverse direction, `tools/xc2064unpack`, turns
+From a routed design, nextpnr writes the configuration as text (`--vopt out=`), and `toolflow/tools/xc2064pack`
+turns it into a bitstream in XACT's RBT or BIT format. The reverse direction, `toolflow/tools/xc2064unpack`, turns
 real bitstreams back into text. The generated bitstreams run on a real XC2064-70 (PC68) on the
 [Mega shield](../hardware/mega-shield/Readme.md); what that confirms and what is still open is in
 [Development stages](development-stages.md) (stage 14 and open items).
@@ -9,10 +9,10 @@ real bitstreams back into text. The generated bitstreams run on a real XC2064-70
 ## Generating a bitstream
 
 ```bash
-arch/xc2064/flow.sh arch/xc2064/examples/blinky.v --vopt out=build/flows/xc2064/blinky.cfg.txt
-python3 arch/xc2064/tools/xc2064pack build/flows/xc2064/blinky.cfg.txt -o build/flows/xc2064/blinky.rbt
-python3 arch/xc2064/tools/xc2064unpack build/flows/xc2064/blinky.rbt -o blinky.txt     # reverse direction, as text
-python3 arch/xc2064/tools/xc2064netlist build/flows/xc2064/blinky.rbt --meta build/flows/xc2064/blinky.cfg.txt -o blinky.bit.v
+./flow.sh examples/blinky.v --vopt out=build/flows/blinky.cfg.txt
+python3 toolflow/tools/xc2064pack build/flows/blinky.cfg.txt -o build/flows/blinky.rbt
+python3 toolflow/tools/xc2064unpack build/flows/blinky.rbt -o blinky.txt     # reverse direction, as text
+python3 toolflow/tools/xc2064netlist build/flows/blinky.rbt --meta build/flows/blinky.cfg.txt -o blinky.bit.v
 ```
 
 `xc2064pack` carries the package from the text file into the RBT header (`2064PD48`, `2064PC44`, …). The RBT
@@ -64,8 +64,8 @@ carries the text-format lines for the routing as extra data (from `xc2064db.grap
 ## Tools
 
 ```bash
-python3 arch/xc2064/tools/xc2064unpack design.rbt -o design.txt   # bitstream -> text (aborts on unknown bits)
-python3 arch/xc2064/tools/xc2064pack design.txt -o d.rbt --compare design.rbt   # text -> bitstream, comparison
-cd arch/xc2064 && python3 -m xc2064db                              # coverage and consistency of the chip data
-arch/xc2064/test/bitstreams.sh                                     # everything for the MAKEBITS references in test/reference
+python3 toolflow/tools/xc2064unpack design.rbt -o design.txt                  # bitstream -> text (aborts on unknown bits)
+python3 toolflow/tools/xc2064pack design.txt -o d.rbt --compare design.rbt   # text -> bitstream, comparison
+cd toolflow && python3 -m xc2064db                                           # coverage and consistency of the chip data
+test/bitstreams.sh                                                           # everything for the MAKEBITS references in test/reference
 ```

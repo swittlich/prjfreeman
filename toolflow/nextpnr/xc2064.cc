@@ -100,7 +100,7 @@ struct Xc2064Impl : HimbaechelAPI
                                "package: PC68 (default, 58 I/O), PD48 (40 I/O), PC44 (34 I/O) or PG68 (57 I/O, pins "
                                "A2...L10)");
         specific.add_options()("out", po::value<std::string>(),
-                               "write the configuration as text for xc2064pack (format: arch/xc2064/xc2064db/config.py)");
+                               "write the configuration as text for xc2064pack (format: toolflow/xc2064db/config.py)");
         specific.add_options()("noclkbuf", "do not use the clock buffers GCLK/ACLK: clocks run over the general "
                                            "routing like any other signal");
         specific.add_options()("clkbuf", "use the clock buffers GCLK (pads P9, P11) and ACLK (P43, P46), the default: "
@@ -1145,7 +1145,7 @@ struct Xc2064Impl : HimbaechelAPI
     }
 
     // --- Configuration as text (--vopt out=, for xc2064pack) ---------------------------------------
-    // Format: arch/xc2064/xc2064db/config.py. The routing pips carry their text line from the graph in their extra
+    // Format: toolflow/xc2064db/config.py. The routing pips carry their text line from the graph in their extra
     // data; CLBs and IOBs follow from the cells and the pips inside the CLB. xc2064pack derives the direction of
     // the repowering buffers ("bidi auto"), everything else stays in the XACT default state.
     void postRoute() override

@@ -15,7 +15,7 @@ set(HIMBAECHEL_XC2064_DEVICES ${ALL_HIMBAECHEL_XC2064_DEVICES} CACHE STRING
     "Include support for these Xc2064 devices (available: ${ALL_HIMBAECHEL_XC2064_DEVICES})")
 message(STATUS "Enabled Himbaechel-Xc2064 devices: ${HIMBAECHEL_XC2064_DEVICES}")
 
-# Data source of the generator in arch/xc2064 (resolved via the symlink in upstream/nextpnr): the package
+# Data source of the generator in toolflow/ (resolved via the symlink in the nextpnr checkout): the package
 # xc2064db with the die description die.py. If one of its files changes, the chipdb is regenerated.
 get_filename_component(XC2064_NEXTPNR_DIR ${CMAKE_CURRENT_SOURCE_DIR} REALPATH)
 get_filename_component(XC2064_ARCH_DIR ${XC2064_NEXTPNR_DIR} DIRECTORY)

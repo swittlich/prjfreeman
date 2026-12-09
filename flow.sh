@@ -5,11 +5,12 @@
 #   flow.sh [design.v] [further nextpnr options, e.g. --gui]
 # Pins: design.pcf next to design.v (set_io <port> <pin>) is used automatically and copied to the results,
 # where the shield GUI (hardware/mega-shield/firmware/shield_gui.py) finds it by the name of the bitstream.
-# Environment variables: YOSYS=..., NEXTPNR=... (e.g. debug binaries from build/*-debug), PCF=... (other
-# PCF file), SEED=... (seed for nextpnr, without SEED the nextpnr default), FREQ=... (timing target in
-# MHz, default 5)
+# Results in build/flows (FLOWS_DIR=...). Tools from build/install if `make` built them, otherwise from PATH.
+# Environment variables: YOSYS=..., NEXTPNR=... (other binaries, e.g. a debug build), PCF=... (other PCF
+# file), SEED=... (seed for nextpnr, without SEED the nextpnr default), FREQ=... (timing target in MHz,
+# default 5)
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$HERE/../../scripts/lib.sh"
+source "$HERE/scripts/lib.sh"
 
 DESIGN="$HERE/examples/blinky.v"
 if [[ $# -gt 0 && "$1" == *.v ]]; then
@@ -18,7 +19,7 @@ if [[ $# -gt 0 && "$1" == *.v ]]; then
 fi
 YOSYS="${YOSYS:-yosys}"
 NEXTPNR="${NEXTPNR:-nextpnr-himbaechel}"
-OUT="$FAT_BUILD/flows/xc2064"
+OUT="$FLOWS_DIR"
 PCF="${PCF:-${DESIGN%.v}.pcf}"
 PCF_OPT=()
 [[ -f "$PCF" ]] && PCF_OPT=(--vopt "pcf=$PCF")
@@ -36,10 +37,10 @@ else
 fi
 
 log "Building yosys plugin"
-make -s -C "$HERE/yosys"
+build_plugin
 
 log "Synthesis: $DESIGN"
-"$YOSYS" -q -l "$BASE.yosys.log" -m "$HERE/yosys/build/xc2064.so" \
+"$YOSYS" -q -l "$BASE.yosys.log" -m "$PLUGIN" \
 	-p "synth_xc2064 -json $BASE.json" "$DESIGN"
 
 # Timing target: a period-appropriate clock frequency (MHz). A 16-bit counter without carry logic reaches ~6 MHz.
