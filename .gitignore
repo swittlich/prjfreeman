@@ -1,2 +1,4 @@
 __pycache__/
 */.cache/**
+# clangd databases, written by the builds of yosys and nextpnr (paths only valid in the build container)
+compile_commands.json
