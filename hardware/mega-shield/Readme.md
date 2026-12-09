@@ -27,6 +27,30 @@ Another idea was to use the openFPGALoader, but this won’t be necessary with t
 Firmware rule: before VCC_FPGA goes off, all Mega pins become inputs without pull-up, so that no pin
 feeds a switched-off XC2064.
 
+## Host software
+
+The scripts in [firmware/](firmware/) talk to [preflight.ino](firmware/preflight/preflight.ino) over the
+Mega's USB serial port (115200 baud):
+
+- [shield_gui.py](firmware/shield_gui.py): a window to load a bitstream and work with the running design.
+  It drives the FPGA inputs Low, High or releases them, shows the outputs ten times a second, steps the
+  clock (single pulses or n pulses, on any input) or lets it run free on P9 (Timer1, 1 Hz to 8 MHz), and
+  passes SW1 on to an input. A second tab shows all 64 nets the Mega reaches.
+  `pip install PySide6 pyserial`, then `python shield_gui.py [design.rbt] [--port COM8]`.
+- [load_bitstream.py](firmware/load_bitstream.py): loads a bitstream from the command line.
+- [test_examples.py](firmware/test_examples.py): loads `blinky` or `button_counter` and checks them clock
+  by clock.
+
+The GUI takes the pins from the PCF and the port directions from the yosys JSON or the Verilog
+([design_ports.py](firmware/design_ports.py)). It looks them up by the name of the bitstream
+(`blinky-p11.rbt` and `AND_OR.rt.rbt` count as `blinky-p11`, `blinky` and `AND_OR`): next to the
+bitstream, where `flow.sh` puts a copy of the PCF and the JSON, then in `examples/` and
+`hardware/*/examples/`. Both files can also be chosen by hand. Only nets the design declares as `input`
+or `inout` can be driven.
+
+Opening the port resets the Mega, and its start-up power-cycles VCC_FPGA: every new connection clears
+the XC2064.
+
 ## PCB
 
 Rev 0.2, KiCad 10 project in [pcb/](pcb/) (4 layers). The interactive BOM is in

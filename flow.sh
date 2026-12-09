@@ -3,7 +3,8 @@
 # Copyright (C) 2026 Sebastian Wittlich
 # Complete flow for xc2064: yosys (synth_xc2064) -> nextpnr-himbaechel --device XC2064
 #   flow.sh [design.v] [further nextpnr options, e.g. --gui]
-# Pins: design.pcf next to design.v (set_io <port> <pin>) is used automatically.
+# Pins: design.pcf next to design.v (set_io <port> <pin>) is used automatically and copied to the results,
+# where the shield GUI (hardware/mega-shield/firmware/shield_gui.py) finds it by the name of the bitstream.
 # Environment variables: YOSYS=..., NEXTPNR=... (e.g. debug binaries from build/*-debug), PCF=... (other
 # PCF file), SEED=... (seed for nextpnr, without SEED the nextpnr default), FREQ=... (timing target in
 # MHz, default 5)
@@ -28,6 +29,11 @@ SEED_OPT=()
 for a in "$@"; do [[ "$a" == --seed || "$a" == --seed=* ]] && SEED_OPT=(); done
 BASE="$OUT/$(basename "${DESIGN%.v}")"
 mkdir -p "$OUT"
+if [[ -f "$PCF" ]]; then
+	[[ "$PCF" -ef "$BASE.pcf" ]] || cp "$PCF" "$BASE.pcf"
+else
+	rm -f "$BASE.pcf"    # no stale pins from an earlier run of a design with the same name
+fi
 
 log "Building yosys plugin"
 make -s -C "$HERE/yosys"

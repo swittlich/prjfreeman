@@ -23,27 +23,41 @@ def read_bits(path):
     return ''.join(f'{b:08b}' for b in data)
 
 
+class BitstreamError(ValueError):
+    pass
+
+
 def build_stream(bits):
     """Header and the 160 frames as in the file, then 8 ones; anything behind the frames is dropped."""
     m = re.match(r'1{4,}0010([01]{24})1111', bits)
     if not m:
-        sys.exit('no XC2000 header at the start (ones, 0010, 24-bit length count, 1111)')
+        raise BitstreamError('no XC2000 header at the start (ones, 0010, 24-bit length count, 1111)')
     pos = m.end()
     for i in range(160):
         frame = bits[pos:pos + 75]
         if len(frame) < 75 or frame[0] != '0' or frame[-3:] != '111':
-            sys.exit(f'frame {i + 1} is malformed (expected 0, 71 data bits, 111)')
+            raise BitstreamError(f'frame {i + 1} is malformed (expected 0, 71 data bits, 111)')
         pos += 75
     out = bits[:pos] + '11111111'
     out += '1' * (-len(out) % 8)
     return bytes(int(out[i:i + 8], 2) for i in range(0, len(out), 8)), int(m.group(1), 2), bits[m.end():pos].count('0')
 
 
+def firmware_frame(data):
+    """What the firmware takes after 'b': length (2 bytes, little endian), data, checksum (sum of the bytes)."""
+    return len(data).to_bytes(2, 'little') + data + bytes([sum(data) & 0xFF])
+
+
+def mega_ports():
+    """Serial ports of Arduino Megas (2560 of Arduino and of Arduino.org)."""
+    return [p.device for p in list_ports.comports() if p.vid in (0x2341, 0x2A03) and p.pid in (0x0010, 0x0042)]
+
+
 def find_port():
-    for p in list_ports.comports():
-        if p.vid in (0x2341, 0x2A03) and p.pid in (0x0010, 0x0042):
-            return p.device
-    sys.exit('no Arduino Mega found, give the port with --port')
+    ports = mega_ports()
+    if not ports:
+        sys.exit('no Arduino Mega found, give the port with --port')
+    return ports[0]
 
 
 def wait_for(ser, tokens, timeout, echo=True):
@@ -61,7 +75,10 @@ def wait_for(ser, tokens, timeout, echo=True):
 
 def load(path, port=None):
     """Reset the Mega, load the bitstream; returns the open port (configuration kept) or exits."""
-    data, length, programmed = build_stream(read_bits(path))
+    try:
+        data, length, programmed = build_stream(read_bits(path))
+    except BitstreamError as e:
+        sys.exit(str(e))
     print(f'{path}: length count {length}, 160 frames, {programmed} programmed bits, {len(data)} bytes to send')
     port = port or find_port()
     ser = serial.Serial(port, 115200, timeout=0.2)    # opening the port resets the Mega
@@ -69,7 +86,7 @@ def load(path, port=None):
     wait_for(ser, ['Test I/O:'], 20)
     ser.write(b'b')
     wait_for(ser, ['[load] send'], 5)
-    ser.write(len(data).to_bytes(2, 'little') + data + bytes([sum(data) & 0xFF]))
+    ser.write(firmware_frame(data))
     if 'LOAD OK' not in wait_for(ser, ['LOAD OK', 'LOAD FAILED'], 20):
         sys.exit(1)
     return ser
