@@ -1,0 +1,5 @@
+# PCB is under development, so we ignore it for now.
+# Ignore all files in the pcb directory and any markdown files in this directory
+# (a leading / anchors a pattern here; already tracked files such as Readme.md stay tracked)
+/pcb/
+/*.md
