@@ -5,6 +5,8 @@
 #   BUILD_DIR   everything the build writes (default build/ in the repo): install/, yosys-plugin/, ...
 #   FLOWS_DIR   results of flow.sh and the tests (default build/flows in the repo)
 #   JOBS        parallel jobs (default: the CPUs available to the container)
+#   XC2064_PLUGIN  an installed yosys plugin (path or name for yosys -m, e.g. xc2064 in the Docker image):
+#               used as it is, nothing is built and build/install is ignored
 # yosys, yosys-config and nextpnr-himbaechel come from $BUILD_DIR/install/bin if `make` built them there,
 # otherwise from PATH.
 set -euo pipefail
@@ -13,8 +15,8 @@ PRJ_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_DIR="${BUILD_DIR:-$PRJ_ROOT/build}"
 FLOWS_DIR="${FLOWS_DIR:-$PRJ_ROOT/build/flows}"
 TOOLFLOW="$PRJ_ROOT/toolflow"
-PLUGIN="$BUILD_DIR/yosys-plugin/xc2064.so"
-if [[ -x "$BUILD_DIR/install/bin/yosys" ]]; then
+PLUGIN="${XC2064_PLUGIN:-$BUILD_DIR/yosys-plugin/xc2064.so}"
+if [[ -z "${XC2064_PLUGIN:-}" && -x "$BUILD_DIR/install/bin/yosys" ]]; then
 	export PATH="$BUILD_DIR/install/bin:$PATH"
 fi
 
@@ -36,7 +38,9 @@ die() {
 	exit 1
 }
 
-# The yosys plugin against the yosys-config in PATH, i.e. the yosys that loads it ($PLUGIN)
+# The yosys plugin against the yosys-config in PATH, i.e. the yosys that loads it ($PLUGIN);
+# nothing to do with an installed plugin (XC2064_PLUGIN)
 build_plugin() {
+	[[ -n "${XC2064_PLUGIN:-}" ]] && return 0
 	make -s -C "$TOOLFLOW/yosys" BUILD="$BUILD_DIR/yosys-plugin"
 }

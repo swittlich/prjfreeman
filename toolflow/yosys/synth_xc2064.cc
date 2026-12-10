@@ -18,13 +18,17 @@
  * behind an input into the IOB) and xc2064_ffbuf (give every FF its own driving LUT).
  *
  *   yosys -m build/yosys-plugin/xc2064.so -p "synth_xc2064 -json out.json" design.v
+ *   yosys -m xc2064 -p ...    installed plugin (share/yosys/plugins/xc2064.so, e.g. in the Docker image)
  */
 
 #include "kernel/yosys.h"
 #include "kernel/sigtools.h"
 
-#ifndef FAT_ARCH_DATDIR
-#error "FAT_ARCH_DATDIR missing – build the plugin via the Makefile"
+// Directory of cells_sim.v and cells_map.v. The development build (Makefile, target all) sets it to
+// toolflow/yosys; an installed plugin (make install) uses +/xc2064, i.e. share/yosys/xc2064 of the yosys that
+// loads it.
+#ifndef XC2064_DATDIR
+#define XC2064_DATDIR "+/xc2064"
 #endif
 
 USING_YOSYS_NAMESPACE
@@ -479,7 +483,7 @@ struct SynthXc2064Pass : public ScriptPass
 
 	void script() override
 	{
-		const std::string datdir = FAT_ARCH_DATDIR;
+		const std::string datdir = XC2064_DATDIR;
 
 		if (check_label("begin")) {
 			run("read_verilog -lib " + datdir + "/cells_sim.v");

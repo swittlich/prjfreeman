@@ -1,0 +1,10 @@
+# Build context of docker/Dockerfile (the repo root): only what the image needs
+*
+!Makefile
+!scripts/
+!toolflow/
+!docker/
+**/__pycache__
+**/.cache
+**/compile_commands.json
+toolflow/yosys/build*

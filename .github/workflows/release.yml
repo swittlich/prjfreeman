@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: ISC
+# Copyright (C) 2026 Sebastian Wittlich
+# Release of the toolflow (docker/Dockerfile, docs/docker.md): the Docker image ghcr.io/<owner>/prjfreeman
+# (OSS CAD Suite + the XC2064 tools) and the tools archive. Both are tested with make test in the image.
+#   tag v*        image :<tag> and :latest, archive as an asset of the GitHub release <tag>
+#   run by hand   archive as a workflow artifact, image :dev-<commit> only with push_image
+# Hardware tags (mega-shield/rev*) do not start it.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      oss_cad_suite_date:
+        description: "OSS CAD Suite release YYYY-MM-DD (empty: the one in scripts/upstream.mk)"
+        required: false
+        default: ""
+      push_image:
+        description: "Push the image to ghcr.io"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # git describe
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          docker system prune -af
+          df -h /
+
+      - name: Versions
+        env:
+          SUITE_INPUT: ${{ inputs.oss_cad_suite_date }}
+        run: |
+          suite="${SUITE_INPUT:-$(make -s print-OSS_CAD_SUITE_DATE)}"
+          [[ "$suite" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "invalid OSS CAD Suite date: $suite"; exit 1; }
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then version="$GITHUB_REF_NAME"; else version="dev-$(git rev-parse --short HEAD)"; fi
+          {
+            echo "SUITE=$suite"
+            echo "VERSION=$version"
+            echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/prjfreeman"
+            echo "ARCHIVE=dist/$(make -s print-DIST_NAME VERSION="$version" OSS_CAD_SUITE_DATE="$suite").tgz"
+          } | tee -a "$GITHUB_ENV"
+
+      - name: Build the image
+        run: make docker VERSION="$VERSION" OSS_CAD_SUITE_DATE="$SUITE"
+
+      - name: Test in the image
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work prjfreeman cat /opt/prjfreeman/VERSION
+          docker run --rm -v "$PWD:/work" -w /work prjfreeman make test
+
+      - name: Tools archive
+        run: make dist VERSION="$VERSION" OSS_CAD_SUITE_DATE="$SUITE"
+
+      - name: Push the image
+        if: github.ref_type == 'tag' || inputs.push_image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<<"$GH_TOKEN"
+          tags=("$VERSION")
+          [[ "$GITHUB_REF_TYPE" == tag ]] && tags+=(latest)
+          for t in "${tags[@]}"; do
+            docker tag prjfreeman "$IMAGE:$t"
+            docker push "$IMAGE:$t"
+          done
+
+      - name: GitHub release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat >notes.md <<EOF
+          Docker image (OSS CAD Suite $SUITE with the XC2064 tools): \`docker pull $IMAGE:$VERSION\`, start with \`docker/run.sh\` (docs/docker.md).
+
+          \`$(basename "$ARCHIVE")\`: the XC2064 tools alone (nextpnr-himbaechel-xc2064, yosys plugin for the yosys of OSS CAD Suite $SUITE, Python tools), Linux x86-64, built on Ubuntu 26.04.
+          EOF
+          gh release view "$VERSION" >/dev/null 2>&1 || gh release create "$VERSION" --verify-tag --title "$VERSION" --notes-file notes.md
+          gh release upload "$VERSION" "$ARCHIVE" --clobber
+
+      - name: Archive as workflow artifact
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: prjfreeman-tools
+          path: ${{ env.ARCHIVE }}

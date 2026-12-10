@@ -6,10 +6,14 @@
 #   make test       test/run.sh and test/bitstreams.sh
 #   make flow       flow.sh with DESIGN (default examples/blinky.v) and ARGS (e.g. ARGS=--gui)
 #   make yosys | nextpnr | plugin | fetch
+#   make docker     the Docker image prjfreeman (OSS CAD Suite + the XC2064 tools, docker/Dockerfile)
+#   make dist       only the XC2064 tools of the image as an archive in dist/ (the release archive)
 #   make clean      the builds and the installation (keeps the upstream checkouts)
 #   make distclean  all of build/
 # Variables: BUILD_DIR (default build/), BUILD_TYPE (Release or Debug), GUI (ON or OFF: nextpnr GUI, needs Qt 6),
-# JOBS, YOSYS_CMAKE_ARGS, NEXTPNR_CMAKE_ARGS. Requirements and details: docs/getting-started.md.
+# JOBS, YOSYS_CMAKE_ARGS, NEXTPNR_CMAKE_ARGS, VERSION (make docker/dist). Requirements and details:
+# docs/getting-started.md, docs/docker.md.
+# In the Docker image (XC2064_PLUGIN set) make test and make flow use the installed tools and build nothing.
 include scripts/upstream.mk
 
 BUILD_DIR  ?= $(CURDIR)/build
@@ -21,17 +25,24 @@ UPSTREAM   := $(BUILD_DIR)/upstream
 PREFIX     := $(BUILD_DIR)/install
 UARCH_LINK := $(UPSTREAM)/nextpnr/himbaechel/uarch/xc2064
 CCACHE     := $(shell command -v ccache 2>/dev/null)
+TOOLS      := $(if $(XC2064_PLUGIN),,all)
+VERSION    ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+DIST_NAME  := prjfreeman-tools-$(VERSION)-linux-x64-suite$(subst -,,$(OSS_CAD_SUITE_DATE))
 export BUILD_DIR JOBS
 
-.PHONY: all fetch yosys nextpnr plugin test flow clean distclean
+.PHONY: all fetch fetch-yosys fetch-nextpnr yosys nextpnr plugin test flow docker dist clean distclean
 
 all: plugin nextpnr
 
-fetch:
+fetch: fetch-yosys fetch-nextpnr
+
+fetch-yosys:
 	bash scripts/fetch.sh $(UPSTREAM)/yosys $(YOSYS_URL) $(YOSYS_REF)
+
+fetch-nextpnr:
 	bash scripts/fetch.sh $(UPSTREAM)/nextpnr $(NEXTPNR_URL) $(NEXTPNR_REF) himbaechel/uarch/xilinx/meta
 
-yosys: fetch
+yosys: fetch-yosys
 	cmake -G Ninja -S $(UPSTREAM)/yosys -B $(BUILD_DIR)/yosys -DCMAKE_BUILD_TYPE=$(BUILD_TYPE) \
 		-DCMAKE_INSTALL_PREFIX=$(PREFIX) $(if $(CCACHE),-DYOSYS_COMPILER_LAUNCHER=ccache) $(YOSYS_CMAKE_ARGS)
 	cmake --build $(BUILD_DIR)/yosys --parallel $(JOBS)
@@ -39,7 +50,7 @@ yosys: fetch
 
 # The uarch is linked into the nextpnr checkout (ignored there in .git/info/exclude) and registered by
 # scripts/nextpnr-uarch.cmake; the chipdb is generated from toolflow/xc2064db during the build.
-nextpnr: fetch
+nextpnr: fetch-nextpnr
 	ln -sfn $(CURDIR)/toolflow/nextpnr $(UARCH_LINK)
 	grep -qxF /himbaechel/uarch/xc2064 $(UPSTREAM)/nextpnr/.git/info/exclude 2>/dev/null || \
 		echo /himbaechel/uarch/xc2064 >> $(UPSTREAM)/nextpnr/.git/info/exclude
@@ -54,12 +65,25 @@ nextpnr: fetch
 plugin: yosys
 	$(MAKE) -C toolflow/yosys YOSYS_CONFIG=$(PREFIX)/bin/yosys-config BUILD=$(BUILD_DIR)/yosys-plugin
 
-test: all
+test: $(TOOLS)
 	bash test/run.sh
 	bash test/bitstreams.sh
 
-flow: all
+flow: $(TOOLS)
 	bash flow.sh $(DESIGN) $(ARGS)
+
+DOCKER_ARGS = -f docker/Dockerfile --build-arg VERSION=$(VERSION) --build-arg OSS_CAD_SUITE_DATE=$(OSS_CAD_SUITE_DATE)
+
+docker:
+	docker build $(DOCKER_ARGS) -t prjfreeman .
+
+dist:
+	docker build $(DOCKER_ARGS) --build-arg DIST_NAME=$(DIST_NAME) --target dist --output type=local,dest=dist .
+	@echo dist/$(DIST_NAME).tgz
+
+# make -s print-VAR: value of a variable (used by the release workflow)
+print-%:
+	@echo $($*)
 
 clean:
 	rm -rf $(BUILD_DIR)/yosys $(BUILD_DIR)/nextpnr $(BUILD_DIR)/yosys-plugin $(PREFIX)
