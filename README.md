@@ -44,11 +44,15 @@ make               # yosys and nextpnr at pinned commits, the xc2064 uarch and t
 make test          # regression test over all examples and the bitstream tests
 ```
 
+Without building: the Docker image `ghcr.io/swittlich/prjfreeman` has the OSS CAD Suite and the XC2064 tools,
+`docker/run.sh ./flow.sh --gui` runs the same flow in it ([Docker image and releases](docs/docker.md)).
+
 ## Documentation
 
 | Document | Contents |
 |---|---|
 | [Getting started](docs/getting-started.md) | Setup, running the flow, packages and speed grades, VS Code |
+| [Docker image and releases](docs/docker.md) | The image with the OSS CAD Suite, GUI and Arduino under WSL, the release workflow |
 | [Examples](docs/examples.md) | The example designs and their results |
 | [Architecture model](docs/architecture.md) | What is modelled and how: routing, CLBs, IOBs, clocks, packages, timing |
 | [Synthesis](docs/yosys.md) | The yosys plugin `synth_xc2064` and its passes |

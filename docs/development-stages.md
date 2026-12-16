@@ -11,8 +11,7 @@ The model was built in stages; the other documents refer to them as "stage N".
 - **Real hardware**, what the tests on the Mega shield (stage 14) do not cover yet: the edge of the IOB FF
   (rising according to the Data Book; the tests change the input only between clocks, so every edge gives
   the same result), Shirriff's codes of the other K muxes and of their other sources, and the clock buffer
-  codes for ACLK and for the other inputs of GCLK, which still come from XACT's model only. The STM32
-  loader with a PD48 has not been tried.
+  codes for ACLK and for the other inputs of GCLK, which still come from XACT's model only.
 
 ## Towards a real bitstream
 
@@ -30,9 +29,9 @@ GateMate, in two steps (implemented in stage 5, see [Bitstream](bitstream.md)):
 
 This keeps the file between the steps readable and comparable, and `xc2064unpack` translates real
 bitstreams such as Shirriff's `TEST1.RBT` (with `TEST1.LCA`) back into pips and Bel configuration.
-`xc2064pack` writes RBT exactly in XACT's format. The goal is that the STM32 loader from
-[dhr0000001/XC2064-in-2026](https://github.com/dhr0000001/XC2064-in-2026) can load the files into a real
-XC2064-PD48 (success: D/P pin high); that is why the PD48 package exists alongside PC68.
+`xc2064pack` writes RBT exactly in XACT's format, so that a real XC2064 loads the files like XACT's own
+(success: D/P pin high). Since stage 14 the loader of the [Mega shield](../hardware/mega-shield/Readme.md)
+does this with a PC68.
 
 ## Stages
 

@@ -13,9 +13,16 @@ other repository; yosys and nextpnr are built from their upstream sources.
 | `toolflow/tools` | Stage 3, bitstream: `xc2064pack`, `xc2064unpack`, `xc2064netlist`, `xc2064lca`, `xc2064xnf` ([Bitstream](bitstream.md)) |
 | `toolflow/xc2064db` | The chip data for stages 2 and 3 ([Data sources](data-sources.md#the-xc2064db-package)) |
 | `scripts` | Build helpers: `lib.sh` (paths for `flow.sh` and the tests), `upstream.mk` (pinned versions), `fetch.sh`, `nextpnr-uarch.cmake` |
+| `docker`, `.github` | Docker image with the OSS CAD Suite, its start script and the release workflow ([Docker image and releases](docker.md)) |
 | `test`, `examples` | Regression and bitstream tests ([Testing](testing.md)), example designs ([Examples](examples.md)) |
 | `hardware` | Boards for a real XC2064, each with PCB, firmware, examples and docs |
 | `build` | Everything the build and the flow write (not in git) |
+
+## Without building: the Docker image
+
+`ghcr.io/swittlich/prjfreeman` contains the OSS CAD Suite and the XC2064 tools. `docker/run.sh` starts it with
+the repo mounted, e.g. `docker/run.sh ./flow.sh` or `docker/run.sh make test`; under WSL and Linux also with
+the GUI and the Arduino. Details in [Docker image and releases](docker.md).
 
 ## Building
 

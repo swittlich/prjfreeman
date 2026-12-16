@@ -8,6 +8,11 @@
 yosys -m build/yosys-plugin/xc2064.so -p "synth_xc2064 -json out.json" design.v
 ```
 
+This development build reads its cell library (`cells_sim.v`, `cells_map.v`) from `toolflow/yosys`.
+`make -C toolflow/yosys install` builds it for a distribution instead: the plugin goes to
+`share/yosys/plugins/xc2064.so` of the yosys (`yosys -m xc2064`) and finds the cells as `+/xc2064/…` in
+`share/yosys/xc2064`. The Docker image installs it like this into the OSS CAD Suite ([Docker](docker.md)).
+
 Special features compared to a generic LUT flow:
 
 - Tristate as with GateMate: after flattening, `tribuf -logic` turns internal tristate nets into logic,

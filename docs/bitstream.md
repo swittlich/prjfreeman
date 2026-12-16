@@ -16,9 +16,8 @@ python3 toolflow/tools/xc2064netlist build/flows/blinky.rbt --meta build/flows/b
 ```
 
 `xc2064pack` carries the package from the text file into the RBT header (`2064PD48`, `2064PC44`, …). The RBT
-file has exactly XACT's layout (7 text lines, header, 160 frames, `11111111`, CRLF), for the STM32 loader from
-[dhr0000001/XC2064-in-2026](https://github.com/dhr0000001/XC2064-in-2026); `-o file.bit` writes the binary
-form instead. The loader of the Mega shield,
+file has exactly XACT's layout (7 text lines, header, 160 frames, `11111111`, CRLF); `-o file.bit` writes the
+binary form instead. The loader of the Mega shield,
 [`load_bitstream.py`](../hardware/mega-shield/firmware/load_bitstream.py), reads both.
 
 ## Bitstream format
